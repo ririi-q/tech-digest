@@ -1,4 +1,4 @@
-export type Category = { id: string; name: string; in: string; out: string; ask: string[]; color: string; icon: string };
+export type Category = { id: string; name: string; in: string; out: string; ask: string[]; color: string; icon: string; depth?: Topic['depth'] };
 
 export type Topic = {
   id: string;

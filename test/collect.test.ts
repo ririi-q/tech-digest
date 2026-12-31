@@ -8,7 +8,7 @@ import { suggestDepth } from '../src/collect/review.ts';
 import type { Source, Topic } from '../src/lib/types.ts';
 
 const vite: Topic = { id: 'vite', name: 'Vite', cat: 'lib', depth: 'core', alias: ['Vite'], color: '#000' };
-const taxonomy = { topics: [vite], kinds: {} };
+const taxonomy = { topics: [vite], kinds: {}, categories: [] };
 const entry = (title: string, url = 'https://example.com/a', source: Partial<Source> = {}): Entry => ({
   title,
   url,
@@ -101,4 +101,52 @@ test('記事の頻度から、追う深さの変更を提案する', () => {
   assert.deepEqual(suggest('watch', 0), [{ topic: 'vite', from: 'watch', to: 'wide' }]);
   assert.deepEqual(suggest('watch', 1), []);
   assert.deepEqual(suggest('watch', 0, '2026-11-01'), []);
+});
+
+test('優先する分野の話題は、専門の媒体だけでも候補にする', () => {
+  const media = (cat: string, topic?: string) => entry('Vite の設計を読む', undefined, { tier: 2, cat, topic });
+  const design = { id: 'design', name: '', in: '', out: '', ask: [], color: '', icon: '', depth: 'core' as const };
+  const ranked = (e: Entry, depth: Topic['depth'] = 'core') =>
+    rank([e], new Set(), { topics: [{ ...vite, depth }], kinds: {}, categories: [design] })[0];
+  assert.equal(ranked(media('lib', 'vite')).drop, undefined);
+  assert.equal(ranked(media('lib', 'vite'), 'watch').drop, '点数が不足');
+  assert.equal(ranked({ ...media('design'), title: '配色の設計を読む' }).drop, undefined);
+  assert.equal(ranked(media('design', 'vite'), 'watch').drop, undefined);
+  assert.equal(ranked({ ...media('infra'), title: '配色の設計を読む' }).drop, '点数が不足');
+});
+
+test('別の単語の一部を、技術の名前と判定しない', () => {
+  const topicOf = (title: string) => rank([entry(title, undefined, { topic: undefined })], new Set(), taxonomy)[0].topic;
+  assert.equal(topicOf('ViteOS 1.0 released'), undefined);
+  assert.equal(topicOf('Vite の新しい設定'), 'vite');
+});
+
+test('体験記と聴講の報告を候補から外す', () => {
+  for (const title of ['Vite のプラグインを作ってみた', '[レポート] Vite の本番運用 #conf'])
+    assert.equal(rank([entry(title)], new Set(), taxonomy)[0].drop, '特集・宣伝の記事');
+});
+
+test('公式の、提供地域の追加だけの更新を候補から外す', () => {
+  const dropOf = (title: string, source: Partial<Source> = {}) => rank([entry(title, undefined, source)], new Set(), taxonomy)[0].drop;
+  for (const title of [
+    'Amazon EC2 M8a instances now available in the Europe (London) Region',
+    'Claude is now available on Amazon Bedrock in AWS GovCloud (US)',
+    'Amazon S3 Files is now available in the AWS European Sovereign Cloud',
+    'Amazon Q expands to three more Regions',
+  ])
+    assert.equal(dropOf(title), '提供地域の追加', title);
+  for (const title of [
+    'Claude now available on Amazon Bedrock with EU cross-Region inference',
+    'AgentCore is now generally available in nine AWS Regions',
+    'Amazon DynamoDB expands multi-Region strong consistency',
+    'Exploit code available on GitHub for flaw in AWS Region selector',
+    'AWS services unavailable in US-East region after power failure',
+  ])
+    assert.equal(dropOf(title), undefined, title);
+  assert.equal(dropOf('AWS outage expands to more regions', { tier: 2 }), undefined);
+});
+
+test('事故のまとめと脆弱性の調査を、体験記と判定しない', () => {
+  for (const title of ['不正アクセスについてまとめてみた', 'Vite の脆弱性を調べてみた', 'Vite を使ってみたい人へ'])
+    assert.equal(rank([entry(title)], new Set(), taxonomy)[0].drop, undefined, title);
 });

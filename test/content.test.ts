@@ -85,3 +85,12 @@ for (const [name, text, message, file] of REJECTED) {
     assert.match(errors, message);
   });
 }
+
+test('優先度の誤記を検出する', () => {
+  const content = copyContent();
+  const file = `${content}/taxonomy.json`;
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('"depth": "core"', '"depth": "Core"'));
+  const { ok, errors } = build(content);
+  assert.equal(ok, false);
+  assert.match(errors, /depth「Core」/);
+});

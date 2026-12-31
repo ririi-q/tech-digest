@@ -16,11 +16,11 @@ export const SCORE = {
 };
 
 export const MAX = {
-  total: 24,
-  perCategory: 8,
+  total: 32,
+  perCategory: 12,
   perSource: 6,
   perVoice: 2,
-  perTopic: { core: 6, watch: 3, wide: 2 } satisfies Record<Topic['depth'], number>,
+  perTopic: { core: 4, watch: 3, wide: 2 } satisfies Record<Topic['depth'], number>,
   talk: 12,
 };
 

@@ -16,14 +16,18 @@ export type Candidate = {
   from: { id: string; url: string }[];
   drop?: string;
 };
+type Rules = Pick<Taxonomy, 'topics' | 'kinds' | 'categories'>;
 type Group = { entries: Entry[]; topic?: Topic; words: Set<string>; version?: string };
 
 const TIER_LABEL = ['', '公式', '専門の媒体'];
-const DEPTH_LABEL: Record<Topic['depth'], string> = { core: '常に追う技術', watch: '追う技術', wide: '' };
+const DEPTH_LABEL: Record<Topic['depth'], string> = { core: '優先する分野', watch: '追う技術', wide: '' };
 const SECURITY =
   /CVE-|vulnerab|security (release|update|fix|advisory|patch)|memory corruption|remote code execution|\bRCE\b|backdoor|compromised|exploit|zero[- ]day|\b0[- ]day|privilege escalation|gives (you )?root|root (access|shell)|supply[- ]chain attack|breach|\bflaws?\b|weakness|cyber ?attack|脆弱性|侵害|流出|サイバー攻撃/i;
 const NOISE =
-  /^(ask hn|webinar|presentation|podcast|sponsored|article)\b|\b(top|best|worst|favou?rite)\b.*\b20\d\d\b|year in review|^security updates for|(参加|出展|登壇|協賛|開催)(レポート|記)|インターン|ランキング|インタビュー/i;
+  /^(ask hn|webinar|presentation|podcast|sponsored|article)\b|\b(top|best|worst|favou?rite)\b.*\b20\d\d\b|year in review|^security updates for|(参加|出展|登壇|協賛|開催)(レポート|記)|インターン|ランキング|インタビュー|^[[［【]?レポート[\]］】]/i;
+const REGION =
+  /(?<!generally )\bavailable (in|on) .*\b((?<!cross-|multi-)regions?|govcloud|sovereign cloud)\b|expands? .*(?<!cross-|multi-)\bregions?\b/i;
+const TRIAL = /(?<!まとめ)てみ(た(?!い)|ました)/;
 const END_OF_LIFE = /deprecat|end[- ]of[- ](life|support)|sunset|retir(e|ing)|shut(ting)? down|サポート終了/i;
 const PRERELEASE = /\b(alpha|nightly|canary|rc\.?\d|release candidate)\b/i;
 const VERSION = /(?:^|[^\d.])v?(\d+\.\d+(?:\.\d+)?)(-?(?:alpha|beta|rc|canary|next|pre)[\w.]*)?/i;
@@ -46,7 +50,7 @@ const wordsOf = (title: string) => new Set(title.toLowerCase().match(/[a-z0-9.+#
 const overlap = (a: Set<string>, b: Set<string>) => a.intersection(b).size / Math.min(a.size, b.size || 1);
 
 const topicMatcher = (topics: Topic[]) => {
-  const patterns = topics.map((t) => ({ topic: t, pattern: new RegExp(`(^|[^A-Za-z])(${t.alias.map(escapePattern).join('|')})(?![a-z])`) }));
+  const patterns = topics.map((t) => ({ topic: t, pattern: new RegExp(`(^|[^A-Za-z])(${t.alias.map(escapePattern).join('|')})(?![A-Za-z])`) }));
   return (e: Entry) => (e.source.topic ? topics.find((t) => t.id === e.source.topic) : patterns.find((p) => p.pattern.test(e.title))?.topic);
 };
 
@@ -75,16 +79,18 @@ const groupStories = (entries: Entry[], topics: Topic[]) => {
   return groups;
 };
 
-const score = ({ entries, topic }: Group, kind: Kind, kindLabels: Record<string, string>) => {
+const score = ({ entries, topic }: Group, kind: Kind, { kinds, categories }: Rules) => {
   const [first] = entries;
   const others = new Set(entries.map((e) => e.source.id)).size - 1;
   const points = Math.max(...entries.map((e) => e.points));
   const hot = SCORE.points.find((h) => points >= h.points);
-  const known = topic && !entries.every((e) => e.source.signal);
+  const depths = [topic?.depth, categories.find((c) => c.id === first.source.cat)?.depth].flatMap((d) => d || []);
+  const depth = depths.sort((a, b) => SCORE.depth[b] - SCORE.depth[a])[0];
+  const known = depth && !entries.every((e) => e.source.signal);
   const parts: [number, string][] = [
     [SCORE.tier[first.source.tier], TIER_LABEL[first.source.tier]],
-    [known ? SCORE.depth[topic.depth] : 0, known ? DEPTH_LABEL[topic.depth] : ''],
-    [SCORE.kind[kind], kindLabels[kind]],
+    [known ? SCORE.depth[depth] : 0, known ? DEPTH_LABEL[depth] : ''],
+    [SCORE.kind[kind], kinds[kind]],
     [first.source.voice ? SCORE.voice : 0, '発言'],
     [Math.min(SCORE.otherSourcesMax, others * SCORE.otherSource), `ほか ${others} 件の収集元`],
     [hot?.score || 0, `反響 ${points}`],
@@ -93,16 +99,17 @@ const score = ({ entries, topic }: Group, kind: Kind, kindLabels: Record<string,
   return { total: used.reduce((sum, [n]) => sum + n, 0), why: used.map(([n, label]) => `${n > 0 ? '+' : ''}${n} ${label}`), points, others };
 };
 
-const toCandidate = (group: Group, published: Set<string>, kindLabels: Record<string, string>): Candidate => {
+const toCandidate = (group: Group, published: Set<string>, rules: Rules): Candidate => {
   const { entries, topic } = group;
   const [first] = entries;
   const kind = kindOf(first.title);
-  const { total, why, points, others } = score(group, kind, kindLabels);
+  const { total, why, points, others } = score(group, kind, rules);
   const drops: [boolean, string][] = [
     [entries.some((e) => published.has(e.url)), '掲載済み'],
     [Boolean(first.source.gate) && !others && !points, 'ほかの収集元に話題がない'],
     [entries.every((e) => e.source.signal) && !STANDS_ALONE.includes(kind), '話題だけで一次情報がない'],
-    [NOISE.test(first.title), '特集・宣伝の記事'],
+    [NOISE.test(first.title) || (kind !== 'security' && TRIAL.test(first.title)), '特集・宣伝の記事'],
+    [first.source.tier === 1 && kind !== 'security' && REGION.test(first.title), '提供地域の追加'],
     [kind === 'pre', '試験版'],
     [kind === 'patch' && topic?.depth !== 'core', '修正版だけの公開'],
     [topic?.depth === 'wide' && !others && kind !== 'security' && kind !== 'major', '広く見るだけの技術'],
@@ -142,10 +149,10 @@ const applyLimits = (candidates: Candidate[], topics: Topic[]) => {
   return candidates;
 };
 
-export const rank = (entries: Entry[], published: Set<string>, { topics, kinds }: Pick<Taxonomy, 'topics' | 'kinds'>) =>
+export const rank = (entries: Entry[], published: Set<string>, rules: Rules) =>
   applyLimits(
-    groupStories(entries, topics)
-      .map((g) => toCandidate(g, published, kinds))
+    groupStories(entries, rules.topics)
+      .map((g) => toCandidate(g, published, rules))
       .sort((a, b) => b.score - a.score || b.date.localeCompare(a.date)),
-    topics,
+    rules.topics,
   );

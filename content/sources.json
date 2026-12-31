@@ -145,7 +145,7 @@
     "tier": 1,
     "cat": "infra",
     "topic": "aws",
-    "only": "Lambda|Aurora|RDS|DynamoDB|S3\\b|ECS|EKS|Fargate|CloudFront|Athena|Bedrock|API Gateway|Step Functions|CDK|SAM\\b|EventBridge|SQS"
+    "only": "Lambda|Aurora|RDS|DynamoDB|S3\\b|EC2|ECS|EKS|ECR|Fargate|CloudFront|CloudWatch|CloudFormation|Route 53|VPC|IAM\\b|Identity and Access|Identity Center|Organizations|Cognito|Secrets Manager|KMS|WAF|GuardDuty|Athena|Glue|Redshift|OpenSearch|ElastiCache|Kinesis|Bedrock|AgentCore|SageMaker|Kiro|API Gateway|AppSync|Amplify|Step Functions|CDK|SAM\\b|EventBridge|SQS|SNS|CodeBuild|CodePipeline"
   },
   {
     "id": "PostgreSQL",
@@ -385,7 +385,8 @@
     "id": "UX Collective",
     "url": "https://uxdesign.cc/feed",
     "tier": 2,
-    "cat": "design"
+    "cat": "design",
+    "gate": "talk"
   },
   {
     "id": "W3C",

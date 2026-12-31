@@ -57,6 +57,8 @@ export const loadSite = (errors: string[]): Site => {
   const byId = new Map(tags.map((t) => [t.id, t]));
   const parents = new Map(topics.map((t) => [t.id, t.cat]));
   checkTags(tags, parents, errors);
+  for (const { id, depth } of [...topics, ...categories.filter((c) => c.depth)])
+    if (!DEPTHS.includes(depth as string)) errors.push(`taxonomy.json：${id} の depth「${depth}」は core・watch・wide のどれでもない`);
 
   const faceOf = (ids: string[]) => byId.get(ids.find((id) => parents.has(id)) || ids[0]) || VOICE;
 
@@ -129,6 +131,7 @@ export const loadSite = (errors: string[]): Site => {
   };
 };
 
+const DEPTHS = ['core', 'watch', 'wide'];
 const checkTags = (tags: Tag[], parents: Map<string, string>, errors: string[]) => {
   const bad = (message: string) => errors.push(`taxonomy.json：${message}`);
   const mains = new Set(tags.filter((t) => t.main).map((t) => t.id));
