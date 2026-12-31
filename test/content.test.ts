@@ -6,7 +6,7 @@ import { build, copyContent } from './build.ts';
 const SOURCE = '出典：[公式](https://example.com/a)';
 const post = ({
   heading = '見出し | 1月2日 | 使える | rust | a',
-  section = '言語',
+  section = '開発',
   body = `本文。\n\n${SOURCE}`,
   head = 'title: 題\nlead: 要約',
 } = {}) => `${head}\n===\n## ${section}\n\n### ${heading}\n\n${body}\n`;

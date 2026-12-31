@@ -165,9 +165,7 @@ const checkTaxonomy = (topics: Topic[], categories: Set<string>, errors: string[
 };
 
 const buildTimeline = (topics: Topic[], items: Item[], year: number) => {
-  const timeline = new Map<string, Event[]>(
-    topics.map((t) => [t.id, (t.history || []).map(([date, text]) => ({ at: monthIndex(date, year), date: date.replace(`${year}年`, ''), text }))]),
-  );
+  const timeline = new Map<string, Event[]>(topics.map((t) => [t.id, []]));
   for (const item of items) {
     const past = item.at < year * 12 ? `${Math.floor(item.at / 12)}年` : '';
     const date = past + (item.date.includes('月') ? item.date.replace(/、.*/, '') : item.issue.short.replace(/ .*/, ''));

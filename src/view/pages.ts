@@ -112,7 +112,7 @@ export const filterCss = (site: Site) =>
 
 const topicsPage = (site: Site): Page => {
   const order = (t: Topic) => site.categories.findIndex((c) => c.id === t.cat);
-  const topics = site.topics.filter((t) => t.depth !== 'wide' || events(site, t).length).sort((a, b) => order(a) - order(b));
+  const topics = site.topics.filter((t) => events(site, t).length).sort((a, b) => order(a) - order(b));
   const dots = site.topics.reduce((n, t) => n + events(site, t).filter(isRecent(site)).length, 0);
   const maxDots = dots > LIMIT.dotsPerBoard ? 0 : LIMIT.dotsPerMonth;
   const filters = [
@@ -166,16 +166,15 @@ const topicPages = (site: Site, topic: Topic): Page[] => {
     html: shell(site, { tab: 't/', list: topicList(site, topic), listKey: 'topics', main, title }),
   });
   const due = [
-    ...site.urgent.filter((x) => x.topic === topic.id).map((x) => ['今すぐ', `${x.name} を ${x.to}に更新`]),
+    ...site.urgent.filter((x) => x.topic === topic.id).map((x) => ['今すぐ', `${x.name}：${x.to}`]),
     ...site.deadlines.filter((x) => x.topic === topic.id).map((x) => [x.date, x.text]),
   ];
-  const upgraded = topic.from && topic.from !== topic.version;
   const main = html`
     <div class="th">
       ${artwork(topic, 'art')}
       <div>
         <h1>${esc(topic.name)}</h1>
-        ${topic.version && `<p class="meta">${upgraded ? `${esc(topic.from || '')} → ` : ''}${esc(topic.version)}</p>`}
+        ${topic.version && `<p class="meta">${esc(topic.version)}</p>`}
       </div>
     </div>
     ${due.map(([date, text]) => `<p class="due"><time>${date}</time>${inline(text)}</p>`)}
@@ -200,7 +199,9 @@ const todoPage = (site: Site): Page => {
   const iconOf = (id: string) => site.topics.filter((t) => t.id === id).map((t) => topicIcon(t));
   const main = html`
     <h1>対応</h1>
-    <section>
+    ${
+      site.urgent.length > 0 &&
+      html`<section>
       <h2>今すぐ</h2>
       <ul class="act">
         ${site.urgent.map(
@@ -213,7 +214,8 @@ const todoPage = (site: Site): Page => {
             </li>`,
         )}
       </ul>
-    </section>
+    </section>`
+    }
     <section>
       <h2>期限</h2>
       <ol class="act">

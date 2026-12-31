@@ -13,7 +13,6 @@ export const SCORE = {
     { points: 150, score: 2 },
   ],
   voice: 2,
-  unknownTopic: -2,
 };
 
 export const MAX = {
@@ -24,6 +23,8 @@ export const MAX = {
   perTopic: { core: 6, watch: 3, wide: 2 } satisfies Record<Topic['depth'], number>,
   talk: 12,
 };
+
+export const STANDS_ALONE: Kind[] = ['security', 'eol', 'major'];
 
 export const MIN = { score: 5, talkPoints: 300 };
 

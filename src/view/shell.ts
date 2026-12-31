@@ -66,7 +66,7 @@ export const issueList = (site: Site, issue: Issue, current?: Item) => {
 export const topicList = (site: Site, current: Topic) =>
   site.categories
     .map((c) => {
-      const topics = site.topics.filter((t) => t.cat === c.id && (t.depth !== 'wide' || t === current));
+      const topics = site.topics.filter((t) => t.cat === c.id && (site.timeline.get(t.id)?.length || t === current));
       if (!topics.length) return '';
       return html`
         <h2><span>${c.name}</span></h2>

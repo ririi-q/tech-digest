@@ -103,8 +103,10 @@ const published = publishedUrls();
 const ranked = rank(entries, published, taxonomy);
 const picked = ranked.filter((c) => !c.drop);
 const dropped = ranked.filter((c) => c.drop && c.drop !== '掲載済み');
+const x = xPosts(xEntries, published, xSource?.max || 0);
+const onX = new Set(x.map((p) => canonical(p.url)));
 const talk = dropped
-  .filter((c) => (c.points || 0) >= MIN.talkPoints)
+  .filter((c) => (c.points || 0) >= MIN.talkPoints && !onX.has(c.url.replace('//twitter.com', '//x.com')))
   .sort((a, b) => (b.points || 0) - (a.points || 0))
   .slice(0, MAX.talk);
 
@@ -112,7 +114,7 @@ writeJson(`inbox/${args.date}.json`, {
   picked,
   versions: patchReleases(dropped),
   talk: talk.map(({ title, url, date, points }) => ({ title, url, date, points })),
-  x: xPosts(xEntries, published, xSource?.max || 0),
+  x,
   browser: sources.filter((s) => s.route === 'browser').map(({ id, url }) => ({ id, url })),
   search: taxonomy.categories.map(({ id, ask }) => ({ id, ask })),
   suggestions: suggestDepth(loadSite([])),

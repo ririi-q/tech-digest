@@ -93,9 +93,6 @@ for (const code of document.querySelectorAll<HTMLElement>('.code')) {
   code.append(button);
 }
 
-const oldAddress = location.pathname === '/' && location.hash.match(/^#(\d{4}(?:-\d\d){0,2})\b/);
-if (oldAddress) location.replace(`/${oldAddress[1]}/`);
-
 if (!HTMLScriptElement.supports?.('speculationrules')) {
   const known = new Set<string>();
   addEventListener('pointerover', (e) => {

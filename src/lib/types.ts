@@ -11,9 +11,7 @@ export type Topic = {
   letter?: string;
   ink?: boolean;
   version?: string;
-  from?: string;
   eol?: string;
-  history?: [date: string, text: string][];
 };
 
 export type Taxonomy = { categories: Category[]; statuses: string[]; kinds: Record<string, string>; topics: Topic[] };

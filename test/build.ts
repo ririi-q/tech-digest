@@ -25,6 +25,14 @@ export const copyContent = () => {
   return content;
 };
 
+export const pagesIn = (out: string) =>
+  fs
+    .readdirSync(out, { recursive: true, encoding: 'utf8' })
+    .filter((f) => f.endsWith('index.html'))
+    .map((f) => (f === 'index.html' ? '/' : `/${path.dirname(f)}/`));
+
+export const articlesIn = (out: string) => pagesIn(out).filter((url) => /^\/\d{4}[^/]*\/[^/]+\/$/.test(url));
+
 export const build = (content = copyContent()) => {
   const out = temporaryDirectory();
   const args = ['--disable-warning=ExperimentalWarning', `${root}src/build.ts`];
