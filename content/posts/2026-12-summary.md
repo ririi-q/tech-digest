@@ -1,5 +1,6 @@
 title: Node.js 26 は 26.15.1 以上に上げる
 lead: 12月1日〜31日のまとめ。Node.js 26 と Next.js に、すぐに更新が必要な脆弱性が見つかった。
+cover: nodejs
 ===
 ## 先に対応するもの
 

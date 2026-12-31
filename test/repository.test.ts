@@ -31,9 +31,8 @@ test('色・文字の大きさ・角丸は 1-tokens.css の値を使う', () => 
 test('使われていないスタイルと変数がない', () => {
   const { out } = build();
   const pages = fs.readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
-  const used = new Set(
-    pages.flatMap((f) => [...fs.readFileSync(`${out}/${f}`, 'utf8').matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' '))),
-  );
+  const markup = [...pages.map((f) => fs.readFileSync(`${out}/${f}`, 'utf8')), ...sources('.ts').map(read)].join('\n');
+  const used = new Set([...markup.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' ')));
   const css = sources('.css').map(read).join('\n');
   const selectors = css.replace(/\{[^{}]*\}/g, '{}').matchAll(/\.([a-z][\w-]*)/g);
   assert.deepEqual(

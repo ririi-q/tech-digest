@@ -52,6 +52,7 @@ export type Item = {
   at: number;
 };
 export type Section = { name: string; body: string[]; items: Item[] };
+export type Cover = { url: string; title: string; topic: Topic };
 export type Issue = {
   url: string;
   id: string;
@@ -60,7 +61,7 @@ export type Issue = {
   short: string;
   title: string;
   lead: string;
-  cover?: Item;
+  cover?: Cover;
   year: number;
   sections: Section[];
   items: Item[];
@@ -70,7 +71,7 @@ export type Event = { at: number; date: string; text: string; item?: Item };
 export type Deadline = { at: number; date: string; topic: string; text: string };
 export type Urgent = { topic: string; name: string; to: string };
 
-export type SiteInfo = { name: string; description: string; url: string; repository: string };
+export type SiteInfo = { name: string; tagline: string; description: string; url: string; repository: string };
 
 export type Site = {
   info: SiteInfo;

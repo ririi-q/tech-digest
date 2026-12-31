@@ -1,5 +1,6 @@
 {
-  "name": "技術ダイジェスト",
+  "name": "Dram",
+  "tagline": "毎朝の技術ニュース",
   "description": "技術の変化を 1 件ずつ、出典と未確認の点とともに記録する。AI が毎日の動きを調べて書く。",
   "url": "https://tech-digest.ririi-q-27.workers.dev",
   "repository": "https://github.com/ririi-q/tech-digest"

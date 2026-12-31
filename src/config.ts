@@ -15,5 +15,6 @@ export const LIMIT = {
   dotsPerMonth: 4,
   dotsPerBoard: 240,
   feedItems: 30,
+  archiveCovers: 60,
   cloudflareFreeFiles: 20_000,
 };

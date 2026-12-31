@@ -32,6 +32,7 @@ const article = (i: Item) => html`
   </article>`;
 
 const issueMain = (issue: Issue, isHome: boolean) => html`
+  ${cover(issue)}
   <p class="when">${issue.label}</p>
   <h1>${isHome ? `<a href="${issue.url}">${inline(issue.title)}</a>` : inline(issue.title)}</h1>
   <p class="lead">${inline(issue.lead)}</p>
@@ -46,11 +47,12 @@ const issueMain = (issue: Issue, isHome: boolean) => html`
 
 const homePage = (site: Site): Page => {
   const { current, info } = site;
-  const main = cover(current) + issueMain(current, true);
+  const main = issueMain(current, true);
   return {
     url: '/',
-    title: info.name,
+    title: `${info.name}｜${info.tagline}`,
     kind: 'home',
+    color: current.cover?.topic.color,
     description: info.description,
     html: shell(site, { tab: '', list: issueList(site, current), listKey: 'news', main, title: current.label }),
   };
@@ -60,6 +62,7 @@ const issuePage = (site: Site, issue: Issue): Page => ({
   url: issue.url,
   title: issue.label,
   kind: 'issue',
+  color: issue.cover?.topic.color,
   description: plain(`${issue.title}。${issue.lead}`),
   html: shell(site, { tab: '', list: issueList(site, issue), listKey: 'news', main: issueMain(issue, false), title: issue.label }),
 });
@@ -93,7 +96,7 @@ const itemHistory = (site: Site, topic: Topic, item: Item) => {
   const from = Math.max(0, all.findIndex((e) => e.item === item) - 3);
   return html`
     <section>
-      <h2>${esc(topic.name)} の経緯</h2>
+      <h2>${esc(topic.name)}の経緯</h2>
       ${history(all.slice(from, from + LIMIT.historyPerItem), { current: item })}
     </section>`;
 };
@@ -117,7 +120,7 @@ const topicsPage = (site: Site): Page => {
     ...site.categories.map((c) => ({ id: c.id, name: c.name, count: topics.filter((t) => t.cat === c.id).length })),
   ];
   const list = html`
-    <h2 id="filter">分野</h2>
+    <h2 id="filter"><span>分野</span></h2>
     <div class="filter" role="radiogroup" aria-labelledby="filter">
       ${filters.map(
         (f, i) =>
@@ -133,7 +136,7 @@ const topicsPage = (site: Site): Page => {
       </div>
     </div>
     <div class="wall">
-      ${topics.map((t) => `<a class="f-${t.cat}" href="/t/${t.id}/">${artwork(t)}<span class="t">${esc(t.name)}</span><small>${esc(t.version || '')}</small></a>`)}
+      ${topics.map((t) => `<a class="f-${t.cat}" href="/t/${t.id}/">${artwork(t, 'art')}<span class="t">${esc(t.name)}</span><small>${esc(t.version || '')}</small></a>`)}
     </div>
     <div class="board">
       ${axis(site.months, '<span></span>')}
@@ -169,7 +172,7 @@ const topicPages = (site: Site, topic: Topic): Page[] => {
   const upgraded = topic.from && topic.from !== topic.version;
   const main = html`
     <div class="th">
-      ${artwork(topic)}
+      ${artwork(topic, 'art')}
       <div>
         <h1>${esc(topic.name)}</h1>
         ${topic.version && `<p class="meta">${upgraded ? `${esc(topic.from || '')} → ` : ''}${esc(topic.version)}</p>`}
@@ -194,53 +197,56 @@ const topicPages = (site: Site, topic: Topic): Page[] => {
 };
 
 const todoPage = (site: Site): Page => {
+  const iconOf = (id: string) => site.topics.filter((t) => t.id === id).map((t) => topicIcon(t));
   const main = html`
     <h1>対応</h1>
     <section>
       <h2>今すぐ</h2>
-      <ul class="todo">
+      <ul class="act">
         ${site.urgent.map(
-          (x) =>
-            `<li><label><input type="checkbox" data-t="${esc(x.name + x.to)}"><span><b>${esc(x.name)}</b><strong>${esc(x.to)}</strong></span></label></li>`,
+          (x, i) => html`
+            <li>
+              <input type="checkbox" id="u${i}" data-t="${esc(x.name + x.to)}">
+              ${iconOf(x.topic)}
+              <label for="u${i}"><b>${esc(x.name)}</b><small>${esc(x.to)}</small></label>
+              <a href="/t/${x.topic}/" aria-label="${esc(x.name)}の経緯">経緯</a>
+            </li>`,
         )}
       </ul>
     </section>
     <section>
       <h2>期限</h2>
-      <ol class="hist">
-        ${site.deadlines.map((x) => `<li><time>${x.date}</time><a href="/t/${x.topic}/">${inline(x.text)}</a></li>`)}
+      <ol class="act">
+        ${site.deadlines.map((x) => `<li><time>${x.date}</time>${iconOf(x.topic)}<a href="/t/${x.topic}/">${inline(x.text)}</a></li>`)}
       </ol>
     </section>`;
   return {
     url: '/todo/',
     title: '対応',
-    kind: 'act',
+    kind: 'todo-page',
     description: '更新が必要な版と、サポート終了などの期限',
     html: shell(site, { tab: 'todo/', list: issueList(site, site.current), listKey: 'news', main, title: '対応' }),
   };
 };
 
+const archiveRow = (issue: Issue) => html`
+  <a class="past" href="${issue.url}">
+    ${issue.cover && artwork(issue.cover.topic)}
+    <span><small>${issue.label}</small><span class="t">${inline(issue.title)}</span></span>
+  </a>`;
+
 const archivePage = (site: Site): Page => {
-  const days = Map.groupBy(
-    site.issues.filter((i) => i.kind === 'day'),
-    (i) => i.id.slice(0, 7),
-  );
-  const summaries = site.issues.filter((i) => i.kind !== 'day');
-  const section = (title: string, links: string[]) => `<section><h2>${title}</h2><p class="days">${links.join('')}</p></section>`;
+  const recent = site.issues.slice(0, LIMIT.archiveCovers);
+  const older = Map.groupBy(site.issues.slice(LIMIT.archiveCovers), (i) => i.id.slice(0, 7));
   const main = html`
     <h1>過去の号</h1>
-    ${
-      summaries.length > 0 &&
-      section(
-        'まとめ',
-        summaries.map((i) => `<a href="${i.url}">${i.label.replace('のまとめ', '')}</a>`),
-      )
-    }
-    ${[...days].map(([month, list]) =>
-      section(
-        `${+month.slice(0, 4)}年${+month.slice(5)}月`,
-        list.map((i) => `<a href="${i.url}">${+i.id.slice(8)}</a>`),
-      ),
+    <div class="shelf">${recent.map(archiveRow)}</div>
+    ${[...older].map(
+      ([month, list]) => html`
+        <section>
+          <h2>${+month.slice(0, 4)}年${month.length > 4 && `${+month.slice(5)}月`}</h2>
+          <p class="days">${list.map((i) => `<a href="${i.url}">${i.kind === 'day' ? +i.id.slice(8) : 'まとめ'}</a>`)}</p>
+        </section>`,
     )}`;
   return {
     url: '/archive/',

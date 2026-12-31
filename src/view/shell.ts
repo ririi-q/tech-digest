@@ -20,7 +20,7 @@ export const shell = (site: Site, { tab, list, listKey, main, title }: Parts) =>
   <div class="app">
     <aside>
       <header>
-        <a class="name" href="/"><img src="/favicon.svg" width="20" height="20" alt="">${site.info.name}</a>
+        <a class="name" href="/"><img src="/favicon.svg" width="20" height="20" alt=""><b>${site.info.name}</b><small>${site.info.tagline}</small></a>
         <nav class="tabs" aria-label="画面">
           ${TABS.map(
             (t) =>
@@ -69,7 +69,7 @@ export const topicList = (site: Site, current: Topic) =>
       const topics = site.topics.filter((t) => t.cat === c.id && (t.depth !== 'wide' || t === current));
       if (!topics.length) return '';
       return html`
-        <h2>${c.name}</h2>
+        <h2><span>${c.name}</span></h2>
         ${topics.map(
           (t) =>
             `<a class="row one" href="/t/${t.id}/"${t === current ? ' aria-current="page"' : ''}>${topicIcon(t)}<span class="t">${esc(t.name)}</span><small>${esc(t.version || '')}</small></a>`,

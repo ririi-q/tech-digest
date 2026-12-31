@@ -91,7 +91,7 @@ a:hover > .art b {
   margin-bottom: 36px;
 }
 .cover .art {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 3 / 1;
 }
 .when {
   margin-bottom: 6px;
@@ -110,6 +110,8 @@ a:hover > .art b {
 }
 .meta span {
   margin-left: 14px;
+  color: var(--ink);
+  font-weight: 600;
 }
 .chips {
   display: flex;
@@ -124,7 +126,7 @@ a:hover > .art b {
   font-size: var(--text-m);
   font-weight: 600;
 }
-:is(.chip, h1 a, h3 a, .hist a, .days a, .r .who):hover {
+:is(.chip, h1 a, h3 a, .hist a, .act a, .days a, .r .who):hover {
   color: var(--accent);
 }
 .col section {
@@ -254,6 +256,86 @@ article .foot {
   grid-column: 2;
   text-align: end;
 }
+.shelf {
+  display: grid;
+  gap: 6px;
+  margin: 28px -14px 0;
+}
+.past {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 14px;
+  border-radius: var(--radius-l);
+}
+.past:hover {
+  background: var(--fill);
+}
+.past .art {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-m);
+}
+.past small {
+  display: block;
+  color: var(--ink2);
+  font-size: var(--text-s);
+}
+.past .t {
+  font-size: var(--text-l);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.act li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-m);
+  line-height: 1.5;
+}
+.act li:last-child {
+  border: 0;
+}
+.act input {
+  flex: none;
+  margin: 0;
+}
+.act label {
+  flex: 1;
+  cursor: pointer;
+}
+.act b,
+.act small {
+  display: block;
+  font-size: var(--text-m);
+}
+.act small {
+  color: var(--ink2);
+  font-size: var(--text-s);
+}
+.act time {
+  flex: none;
+  width: 8.2em;
+  white-space: nowrap;
+  color: var(--ink2);
+  font-size: var(--text-s);
+}
+.act a {
+  font-weight: 600;
+}
+.act label + a {
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--fill);
+  color: var(--ink2);
+  font-size: var(--text-s);
+}
+.act :checked ~ label {
+  color: var(--ink2);
+  text-decoration: line-through;
+}
 .days {
   display: flex;
   flex-wrap: wrap;
@@ -279,13 +361,17 @@ article .foot {
     margin-bottom: 18px;
   }
   .cover .art {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1;
   }
   .hist {
     --time: 7.2em;
   }
 }
 @media (max-width: 560px) {
+  .past {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+  }
   article {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;

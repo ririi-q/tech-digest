@@ -16,7 +16,8 @@ export const itemIcon = (i: Item) => {
   return `<span class="ic p" aria-hidden="true"><b>${esc(i.title.trim()[0].toUpperCase())}</b></span>`;
 };
 
-export const artwork = (t: Topic) => `<span class="art" style="--c:${t.color}" aria-hidden="true">${mark(t)}</span>`;
+export const artwork = (t: Topic, transition = '') =>
+  `<span class="art" style="--c:${t.color}${transition && `;view-transition-name:${transition}-${t.id}`}" aria-hidden="true">${mark(t)}</span>`;
 
 export const itemLabel = (i: Item) => (i.isVoice ? i.status || '発言' : i.topics.map((t) => t.name).join('、'));
 
@@ -33,8 +34,7 @@ export const row = (i: Item, current?: Item) => html`
     ${itemIcon(i)}<span><span class="t">${inline(i.title)}</span><small>${esc(itemLabel(i))}</small></span>
   </a>`;
 
-export const cover = ({ cover: item }: Issue) =>
-  item && `<a class="cover" href="${item.url}" aria-label="${esc(plain(item.title))}">${artwork(item.topics[0])}</a>`;
+export const cover = ({ cover: c }: Issue) => c && `<a class="cover" href="${c.url}" aria-label="${esc(plain(c.title))}">${artwork(c.topic)}</a>`;
 
 export const history = (events: Event[], { current, summary = false }: { current?: Item; summary?: boolean } = {}) => html`
   <ol class="hist">

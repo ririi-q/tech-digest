@@ -1,5 +1,6 @@
 title: TypeScript のツールが、Go と Rust に置き換わった
 lead: 2026年のまとめ。TypeScript のコンパイラは Go に、Vite の中身と Bun は Rust になった。
+cover: typescript-go
 ===
 ## 1年の流れ
 

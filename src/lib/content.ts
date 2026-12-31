@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { PATHS } from '../config.ts';
 import { blocks, inline, parse, plain } from './markdown.ts';
-import type { Deadline, Event, Issue, Item, RawItem, Section, Site, SiteInfo, Source, State, Taxonomy, Topic, Urgent } from './types.ts';
+import type { Cover, Deadline, Event, Issue, Item, RawItem, Section, Site, SiteInfo, Source, State, Taxonomy, Topic, Urgent } from './types.ts';
 
 const VOICE = '発言';
 const TRY = '試す';
@@ -119,9 +119,11 @@ export const loadSite = (errors: string[]): Site => {
       return { name: s.name, body: s.body, items };
     });
     issue.items = issue.sections.flatMap((s) => s.items);
-    const illustrated = issue.items.filter((i) => i.topics[0] && !i.isVoice);
-    issue.cover = meta.cover ? illustrated.find((i) => i.url.endsWith(`/${meta.cover}/`)) : illustrated[0];
-    if (meta.cover && !issue.cover) bad(`cover「${meta.cover}」の記事がないか、技術の指定がない`);
+    const covers = issue.items.filter((i) => i.topics[0] && !i.isVoice).map(({ url, title, topics: [topic] }): Cover => ({ url, title, topic }));
+    const topic = topicById.get(meta.cover);
+    issue.cover = meta.cover ? covers.find((c) => c.url.endsWith(`/${meta.cover}/`)) : covers[0];
+    if (topic) issue.cover ??= { url: `/t/${topic.id}/`, title: topic.name, topic };
+    if (meta.cover && !issue.cover) bad(`cover「${meta.cover}」の記事も技術もない`);
     return issue;
   };
 

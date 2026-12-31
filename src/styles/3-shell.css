@@ -19,6 +19,7 @@
   padding-left: var(--side);
 }
 aside {
+  view-transition-name: side;
   position: fixed;
   inset: 0 auto 0 0;
   display: flex;
@@ -35,8 +36,17 @@ header {
   align-items: center;
   gap: 9px;
   padding-left: 2px;
-  font-size: var(--text-m);
-  font-weight: 700;
+  line-height: 1.2;
+}
+.name b {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.name small {
+  margin-left: auto;
+  color: var(--ink2);
+  font-size: var(--text-xs);
 }
 .tabs {
   display: grid;
@@ -107,6 +117,28 @@ header {
   font-size: var(--text-s);
   font-weight: 600;
 }
+.list h2 {
+  margin-inline: -12px;
+  padding: 0;
+}
+.list h2 > * {
+  display: block;
+  padding: 18px 24px 6px;
+}
+@supports (container-type: scroll-state) {
+  .list h2 {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    container-type: scroll-state;
+  }
+  @container scroll-state(stuck: top) {
+    .list h2 > * {
+      padding-top: 10px;
+      background: var(--bg);
+    }
+  }
+}
 .list .old {
   display: block;
 }
@@ -155,6 +187,7 @@ header {
   color: var(--ink);
 }
 main {
+  view-transition-name: main;
   flex: 1;
   margin: var(--gap) var(--gap) 0 0;
   border-radius: var(--radius-l);
@@ -221,16 +254,15 @@ footer a:hover {
     width: 19px;
     height: 19px;
   }
-  body:not(.home, .topics) :is(.list, .name, .find) {
+  body:not(.home, .topics) :is(.list, .find) {
     display: none;
   }
   body:not(.home, .topics) header {
-    padding: 0;
+    padding: 14px 20px;
   }
   main {
     margin: 0;
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
   }
   .col {
     padding: 28px 20px 48px;
@@ -241,6 +273,7 @@ footer a:hover {
   body:is(.home, .topics) main {
     flex: none;
     background: none;
+    box-shadow: none;
   }
   body:is(.home, .topics)[data-q] main {
     display: none;
