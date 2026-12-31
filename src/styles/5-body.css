@@ -1,0 +1,170 @@
+.body {
+  text-wrap: pretty;
+}
+.col > .body {
+  margin-top: 26px;
+}
+.body > * + * {
+  margin-top: 16px;
+}
+.body :is(ul, ol):not([class]) li {
+  margin-left: 1.35em;
+  padding-left: 0.2em;
+}
+.body li + li {
+  margin-top: 6px;
+}
+.body ul:not([class]) {
+  list-style: disc;
+}
+.body ol:not([class]) {
+  list-style: decimal;
+}
+.body li::marker {
+  color: var(--ink2);
+}
+.body code {
+  padding: 0.14em 0.4em;
+  border-radius: var(--radius-s);
+  background: var(--fill);
+  font:
+    0.86em ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.srcp {
+  color: var(--ink2);
+  font-size: var(--text-s);
+}
+.tw {
+  overflow-x: auto;
+}
+.code {
+  position: relative;
+  border-radius: var(--radius-m);
+  background: var(--fill);
+}
+.code pre {
+  overflow-x: auto;
+  padding: 16px 18px;
+  line-height: 1.7;
+}
+.code code {
+  padding: 0;
+  background: none;
+  font-size: var(--text-s);
+  overflow-wrap: normal;
+}
+.code button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 10px;
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  color: var(--ink2);
+  font-size: var(--text-xs);
+}
+.bars {
+  display: grid;
+  gap: 14px;
+  font-size: var(--text-m);
+  line-height: 1.5;
+}
+.bars .one,
+.bars p {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr) 4.4em;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.bars p {
+  grid-template-columns: 5em minmax(0, 1fr) 4.4em;
+}
+.bars .one b {
+  font-weight: 400;
+}
+.bars i {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--fill);
+}
+.bars u {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--ink2) 45%, transparent);
+}
+:is(.bars p, .bars .one):last-child u {
+  background: var(--c);
+}
+.bars span:last-child {
+  font-weight: 600;
+}
+.flow {
+  display: grid;
+  justify-items: start;
+  font-size: var(--text-m);
+  line-height: 1.5;
+}
+.flow li {
+  display: flex;
+  gap: 8px;
+}
+.flow li + li {
+  margin-top: 0;
+}
+.flow li span {
+  padding: 9px 16px;
+  border-radius: var(--radius-m);
+  background: var(--fill);
+  font-weight: 600;
+}
+.flow .way {
+  margin-left: 16px;
+  padding: 7px 0 7px 18px;
+  border-left: 1.5px solid var(--line);
+  color: var(--ink2);
+  font-size: var(--text-s);
+}
+.todo li {
+  border-bottom: 1px solid var(--line);
+}
+.todo li:last-child {
+  border: 0;
+}
+.todo label {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 14px;
+  padding: 13px 0;
+  cursor: pointer;
+}
+.todo label span > * {
+  display: block;
+  font-size: var(--text-m);
+  line-height: 1.65;
+}
+.todo label b {
+  font-size: var(--text-l);
+}
+.todo strong {
+  color: var(--ink2);
+  font-weight: 400;
+}
+.todo :checked + span {
+  color: var(--ink2);
+  text-decoration: line-through;
+}
+@media (max-width: 560px) {
+  .bars .one {
+    grid-template-columns: minmax(0, 1fr) 4.4em;
+    gap: 2px 12px;
+  }
+  .bars .one b {
+    grid-column: 1 / -1;
+  }
+}

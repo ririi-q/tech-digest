@@ -1,0 +1,516 @@
+{
+  "categories": [
+    {
+      "id": "ai",
+      "name": "AI ワークフロー",
+      "in": "コーディングエージェント、MCP、開発での AI の使い方",
+      "out": "一般向けの AI アプリ、資金調達",
+      "ask": [
+        "コーディングエージェントの新機能と仕様の変更",
+        "AI の開発ツールで起きた事故・情報の流出"
+      ]
+    },
+    {
+      "id": "lib",
+      "name": "主要ライブラリ",
+      "in": "実行環境、フレームワーク、ビルドのツール",
+      "out": "小さな修正版だけの公開",
+      "ask": [
+        "主要な JavaScript の実行環境とフレームワークの破壊的変更"
+      ]
+    },
+    {
+      "id": "lang",
+      "name": "言語",
+      "in": "言語の仕様、コンパイラ、型検査",
+      "out": "入門記事",
+      "ask": [
+        "新しいプログラミング言語の公開",
+        "主要な言語の新しい版"
+      ]
+    },
+    {
+      "id": "infra",
+      "name": "インフラ",
+      "in": "クラウド、DB、配信、通信",
+      "out": "リージョンの追加、値引きの告知",
+      "ask": [
+        "AWS と Cloudflare の開発者向けの新機能",
+        "PostgreSQL の新機能と障害"
+      ]
+    },
+    {
+      "id": "llm",
+      "name": "LLM の仕組み",
+      "in": "構造、推論、学習の研究",
+      "out": "順位表の更新だけの話題",
+      "ask": [
+        "LLM の構造・推論・注意機構の新しい論文"
+      ]
+    },
+    {
+      "id": "os",
+      "name": "OS・低レイヤー",
+      "in": "カーネル、ファイルシステム、ハードウェアの対応",
+      "out": "デスクトップの見た目の変更",
+      "ask": [
+        "Linux カーネルの重要な変更と脆弱性"
+      ]
+    }
+  ],
+  "statuses": [
+    "使える",
+    "プレビュー",
+    "予告",
+    "公式発表",
+    "版を確認",
+    "破壊的変更",
+    "移行の期限あり",
+    "試作",
+    "研究",
+    "集計"
+  ],
+  "kinds": {
+    "security": "脆弱性",
+    "eol": "終了・移行",
+    "major": "大きな版",
+    "release": "公開",
+    "news": "発表",
+    "patch": "修正版",
+    "pre": "試験版"
+  },
+  "topics": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "cat": "ai",
+      "depth": "core",
+      "alias": [
+        "Claude",
+        "Anthropic"
+      ],
+      "color": "#d97757",
+      "icon": "claude",
+      "history": [
+        [
+          "2026年12月21日",
+          "既定が Opus 5.6 と Sonnet 5.6 になった"
+        ]
+      ]
+    },
+    {
+      "id": "mcp",
+      "name": "MCP",
+      "cat": "ai",
+      "depth": "core",
+      "alias": [
+        "MCP",
+        "Model Context Protocol"
+      ],
+      "color": "#6b7280",
+      "icon": "modelcontextprotocol",
+      "ink": true
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "cat": "ai",
+      "depth": "wide",
+      "alias": [
+        "Gemini",
+        "DeepMind"
+      ],
+      "color": "#7b74d8",
+      "icon": "googlegemini"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "cat": "ai",
+      "depth": "wide",
+      "alias": [
+        "GitHub"
+      ],
+      "color": "#59636e",
+      "icon": "github",
+      "ink": true
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "cat": "lang",
+      "depth": "core",
+      "alias": [
+        "TypeScript"
+      ],
+      "color": "#3178c6",
+      "icon": "typescript",
+      "version": "7.1.2",
+      "from": "5.9.3",
+      "history": [
+        [
+          "2026年3月",
+          "6.0 が公開された"
+        ]
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "cat": "lang",
+      "depth": "watch",
+      "alias": [
+        "Rust",
+        "rustc",
+        "Cargo"
+      ],
+      "color": "#c2562b",
+      "icon": "rust",
+      "version": "1.101"
+    },
+    {
+      "id": "blood",
+      "name": "Blood",
+      "cat": "lang",
+      "depth": "wide",
+      "alias": [
+        "Blood"
+      ],
+      "color": "#b3203a",
+      "letter": "B",
+      "version": "試作"
+    },
+    {
+      "id": "rattle",
+      "name": "Rattle",
+      "cat": "lang",
+      "depth": "wide",
+      "alias": [
+        "Rattle"
+      ],
+      "color": "#3f7d58",
+      "letter": "R",
+      "version": "試作"
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "cat": "lib",
+      "depth": "core",
+      "alias": [
+        "Node.js",
+        "Nodejs"
+      ],
+      "color": "#5fa04e",
+      "icon": "nodedotjs",
+      "eol": "nodejs",
+      "version": "26.15.1",
+      "from": "24.12.0",
+      "history": [
+        [
+          "2026年4月",
+          "20 のサポートが終わった"
+        ],
+        [
+          "2026年10月",
+          "26 が LTS になった"
+        ],
+        [
+          "2026年12月",
+          "JSON.parse() の脆弱性を 26.15.1 で修正"
+        ]
+      ]
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "cat": "lib",
+      "depth": "core",
+      "alias": [
+        "Bun"
+      ],
+      "color": "#dd7fa3",
+      "icon": "bun",
+      "ink": true,
+      "eol": "bun",
+      "version": "1.5.0",
+      "from": "1.3.5",
+      "history": [
+        [
+          "2026年8月",
+          "1.4 が Rust で書き直された"
+        ]
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "cat": "lib",
+      "depth": "watch",
+      "alias": [
+        "Next.js"
+      ],
+      "color": "#4b5563",
+      "icon": "nextdotjs",
+      "ink": true,
+      "eol": "nextjs",
+      "version": "16.5.3",
+      "from": "16.1.1"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "cat": "lib",
+      "depth": "watch",
+      "alias": [
+        "React"
+      ],
+      "color": "#149eca",
+      "icon": "react",
+      "eol": "react",
+      "version": "19.3.1",
+      "from": "19.2.3",
+      "history": [
+        [
+          "2026年2月",
+          "Linux Foundation の下の財団に移った"
+        ],
+        [
+          "2026年9月",
+          "19.3 が公開された"
+        ]
+      ]
+    },
+    {
+      "id": "hono",
+      "name": "Hono",
+      "cat": "lib",
+      "depth": "core",
+      "alias": [
+        "Hono"
+      ],
+      "color": "#e36002",
+      "icon": "hono",
+      "version": "5.0.5"
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "cat": "lib",
+      "depth": "core",
+      "alias": [
+        "Vite"
+      ],
+      "color": "#646cff",
+      "icon": "vite",
+      "version": "8.4.6",
+      "from": "7.3.0",
+      "history": [
+        [
+          "2026年3月",
+          "8 が Rolldown を採用した"
+        ],
+        [
+          "2026年6月",
+          "開発元の VoidZero が Cloudflare に加わった"
+        ]
+      ]
+    },
+    {
+      "id": "npm",
+      "name": "npm",
+      "cat": "lib",
+      "depth": "watch",
+      "alias": [
+        "npm"
+      ],
+      "color": "#cb3837",
+      "icon": "npm",
+      "version": "12.2.3",
+      "from": "11.7.0",
+      "history": [
+        [
+          "2026年7月",
+          "12 が公開された"
+        ]
+      ]
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "cat": "lib",
+      "depth": "watch",
+      "alias": [
+        "Deno"
+      ],
+      "color": "#3f9e6e",
+      "icon": "deno",
+      "ink": true,
+      "eol": "deno",
+      "history": [
+        [
+          "2026年10月",
+          "Cloudflare に加わった"
+        ]
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "cat": "infra",
+      "depth": "core",
+      "alias": [
+        "Cloudflare",
+        "Workers",
+        "Durable Objects"
+      ],
+      "color": "#f38020",
+      "icon": "cloudflare",
+      "history": [
+        [
+          "2026年1月",
+          "Astro が加わった"
+        ],
+        [
+          "2026年12月1日",
+          "Workers で Temporal が使える"
+        ],
+        [
+          "2026年12月16日",
+          "UDP の受信が公開ベータになった"
+        ],
+        [
+          "2026年12月17日",
+          "公開中の Worker を手元に取り込める"
+        ]
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "cat": "infra",
+      "depth": "watch",
+      "alias": [
+        "AWS",
+        "Lambda",
+        "Aurora",
+        "Amazon"
+      ],
+      "color": "#e88b00",
+      "letter": "aws"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "cat": "infra",
+      "depth": "core",
+      "alias": [
+        "PostgreSQL",
+        "Postgres"
+      ],
+      "color": "#4169e1",
+      "icon": "postgresql",
+      "eol": "postgresql"
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "cat": "infra",
+      "depth": "wide",
+      "alias": [
+        "DuckDB"
+      ],
+      "color": "#d6b400",
+      "icon": "duckdb",
+      "ink": true
+    },
+    {
+      "id": "llm",
+      "name": "LLM の構造",
+      "cat": "llm",
+      "depth": "watch",
+      "alias": [
+        "LLM",
+        "attention",
+        "transformer"
+      ],
+      "color": "#5b7c99",
+      "icon": "layers"
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "cat": "os",
+      "depth": "watch",
+      "alias": [
+        "Linux",
+        "kernel"
+      ],
+      "color": "#d9a406",
+      "icon": "linux",
+      "ink": true,
+      "eol": "linux",
+      "version": "7.4",
+      "history": [
+        [
+          "2026年4月12日",
+          "7.0 で Rust が実験の扱いを終えた"
+        ],
+        [
+          "2026年12月22日",
+          "7.3 が長期サポート版になった"
+        ]
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "cat": "ai",
+      "depth": "watch",
+      "alias": [
+        "OpenAI",
+        "Codex",
+        "GPT",
+        "ChatGPT"
+      ],
+      "color": "#4b5563",
+      "icon": "openai",
+      "ink": true
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "cat": "lang",
+      "depth": "wide",
+      "alias": [
+        "Golang",
+        "Go 1."
+      ],
+      "color": "#0099b8",
+      "letter": "Go"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "cat": "lang",
+      "depth": "wide",
+      "alias": [
+        "Python",
+        "CPython"
+      ],
+      "color": "#3776ab",
+      "letter": "Py"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "cat": "infra",
+      "depth": "wide",
+      "alias": [
+        "Kubernetes"
+      ],
+      "color": "#326ce5",
+      "letter": "K"
+    }
+  ]
+}

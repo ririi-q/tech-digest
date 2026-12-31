@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+case "$(git config user.email)" in
+*@users.noreply.github.com) ;;
+*) echo "user.email が GitHub の非公開用のアドレスではない" >&2; exit 1 ;;
+esac
+npx biome ci .
+npx tsc
+node --test test/content.test.ts test/repository.test.ts test/collect.test.ts

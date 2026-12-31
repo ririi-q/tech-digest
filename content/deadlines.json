@@ -1,0 +1,61 @@
+{
+ "now": [
+  {
+   "topic": "nodejs",
+   "name": "Node.js 26",
+   "to": "26.15.1 以上"
+  },
+  {
+   "topic": "nextjs",
+   "name": "Next.js 16.5",
+   "to": "16.5.2 以上"
+  },
+  {
+   "topic": "nextjs",
+   "name": "Next.js 15.5",
+   "to": "15.5.31 以上"
+  },
+  {
+   "topic": "hono",
+   "name": "Hono 5",
+   "to": "5.0.5 以上"
+  },
+  {
+   "topic": "claude",
+   "name": "Claude Desktop",
+   "to": "20.3155.2 以上（安定版）"
+  }
+ ],
+ "due": [
+  {
+   "date": "2027年1月31日",
+   "topic": "nextjs",
+   "text": "Next.js 15 のサポート終了"
+  },
+  {
+   "date": "2027年の初め",
+   "topic": "nextjs",
+   "text": "Next.js 17 で webpack が外れる"
+  },
+  {
+   "date": "2027年2月28日",
+   "topic": "npm",
+   "text": "2要素認証を省く直接の公開が終了（予定）"
+  },
+  {
+   "date": "2027年4月ごろ",
+   "topic": "deno",
+   "text": "Deno Deploy の終了"
+  },
+  {
+   "date": "2027年4月30日",
+   "topic": "nodejs",
+   "text": "Node.js 22 のサポート終了"
+  },
+  {
+   "date": "2027年10月ごろ",
+   "topic": "deno",
+   "text": "Deno の実行環境の開発終了"
+  }
+ ]
+}

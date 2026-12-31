@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["**", "!dist", "!content", "!icons", "!assets"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 150 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "complexity": { "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 20 } }, "noImportantStyles": "off" },
+      "correctness": { "noUnusedImports": "error", "noUnusedVariables": "error", "noUnusedFunctionParameters": "error" },
+      "style": { "noNestedTernary": "error", "noDescendingSpecificity": "off", "useConst": "error" },
+      "suspicious": { "noExplicitAny": "error" }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "tech-digest",
+  "compatibility_date": "2026-12-31",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}
