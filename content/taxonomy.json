@@ -390,7 +390,7 @@
       "id": "cloudflare",
       "name": "Cloudflare",
       "cat": "infra",
-      "depth": "core",
+      "depth": "watch",
       "alias": [
         "Cloudflare",
         "Durable Objects"
