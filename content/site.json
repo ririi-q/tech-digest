@@ -1,6 +1,6 @@
 {
   "name": "技術ダイジェスト",
   "description": "技術の変化を 1 件ずつ、出典と未確認の点とともに記録する。AI が毎日の動きを調べて書く。",
-  "url": "",
+  "url": "https://tech-digest.ririi-q-27.workers.dev",
   "repository": "https://github.com/ririi-q/tech-digest"
 }

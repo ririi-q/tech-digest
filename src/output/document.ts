@@ -57,6 +57,8 @@ export const headers = (immutable: string[]) =>
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
     ...immutable.flatMap((path) => [`/${path}`, '  Cache-Control: public, max-age=31556952, immutable']),
+    '/llms.txt',
+    '  Content-Type: text/plain; charset=utf-8',
     '/i/*',
     '  Cache-Control: public, max-age=604800',
     '',
