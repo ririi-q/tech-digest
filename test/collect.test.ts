@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { type Entry, inScope, parseFeed } from '../src/collect/feed.ts';
 import { isAllowed } from '../src/collect/fetch.ts';
+import { looksOrganic } from '../src/collect/numbers.ts';
 import { kindOf, rank } from '../src/collect/rank.ts';
 import { suggestDepth } from '../src/collect/review.ts';
 import type { Source, Topic } from '../src/lib/types.ts';
@@ -14,6 +15,11 @@ const entry = (title: string, url = 'https://example.com/a', source: Partial<Sou
   at: Date.UTC(2026, 11, 30),
   points: 0,
   source: { id: 'A', url: '', tier: 1, cat: 'lib', topic: 'vite', ...source },
+});
+
+test('星に比べてフォークが極端に少ないリポジトリを除外する', () => {
+  assert.equal(looksOrganic({ stargazers_count: 3523, forks_count: 4 }), false);
+  assert.equal(looksOrganic({ stargazers_count: 30_343, forks_count: 1498 }), true);
 });
 
 test('robots.txt で禁止された場所は読まない', () => {

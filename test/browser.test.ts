@@ -14,7 +14,7 @@ const { out } = build();
 const pages = pagesIn(out);
 const [article] = articlesIn(out);
 const days = pages.filter((url) => /^\/\d{4}-\d\d-\d\d\/$/.test(url));
-const samples = ['/', '/t/', '/t/action/', '/t/security/', '/about/', '/404.html', days[0], article];
+const samples = ['/', '/repos/', '/t/', '/t/action/', '/t/security/', '/about/', '/404.html', days[0], article];
 let browser: Browser;
 let site: Awaited<ReturnType<typeof serve>>;
 

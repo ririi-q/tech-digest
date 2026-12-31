@@ -26,7 +26,9 @@ export const MAX = {
 
 export const STANDS_ALONE: Kind[] = ['security', 'eol', 'major'];
 
-export const MIN = { score: 5, talkPoints: 300 };
+export const MIN = { score: 5, talkPoints: 300, hatena: 10, hn: 30, forksPerStar: 0.02 };
+
+export const NUMBERS = { days: 10, hatenaUrls: 40, repos: 40, reposPerSearch: 5 };
 
 export const REVIEW = { promoteItems: 3, promoteMonths: 3, demoteMonths: 6, failedDays: 3 };
 

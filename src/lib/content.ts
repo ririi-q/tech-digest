@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { PATHS } from '../config.ts';
 import { blocks, inline, parse, plain } from './markdown.ts';
-import type { Item, RawItem, Site, SiteInfo, Source, Tag, Taxonomy } from './types.ts';
+import type { Count, Item, Numbers, RawItem, Reaction, Repos, Site, SiteInfo, Source, Tag, Taxonomy } from './types.ts';
 
 export const ACTION: Tag = { id: 'action', name: '要対応', color: '#c2413b', icon: 'check', main: true };
 export const VOICE: Tag = { id: 'voice', name: '発言', color: '#6b7280', main: true };
@@ -12,6 +12,15 @@ export const dayLabel = (date: string, latest = date) => {
   return `${latest.startsWith(String(y)) ? '' : `${y}年`}${m}月${d}日 ${weekday}`;
 };
 
+export const asOf = (date: string, latest: string) => `${dayLabel(date, latest).split(' ')[0]} 時点`;
+
+const countsOf = (url = '', { hatena = 0, hn = 0, thread, stars = 0, date = '' }: Reaction = {}): Count[] =>
+  [
+    { name: 'はてなブックマーク', short: 'はてブ', value: hatena, url: `https://b.hatena.ne.jp/entry/s/${url.replace('https://', '')}`, date },
+    { name: 'Hacker News', short: 'HN', value: hn, url: `https://news.ycombinator.com/item?id=${thread}`, date },
+    { name: 'GitHub の星', short: '★', value: stars, url, date },
+  ].filter((c) => c.value);
+
 const isDate = (s: string) => {
   const at = Date.parse(`${s}T00:00:00Z`);
   return /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(at) && new Date(at).toISOString().startsWith(s);
@@ -21,6 +30,9 @@ export const loadSite = (errors: string[]): Site => {
   const read = (file: string) => fs.readFileSync(PATHS.content + file, 'utf8');
   const json = <T>(file: string) => JSON.parse(read(file)) as T;
   const { categories, topics } = json<Taxonomy>('taxonomy.json');
+  const numbers = json<Numbers>('numbers.json');
+  const notes = json<Record<string, string>>('notes.json');
+  const { date: countedOn, repos } = json<Repos>('repos.json');
   const mains = categories.map(({ id, name, color, icon }): Tag => ({ id, name, color, icon, main: true }));
   const tags: Tag[] = [ACTION, VOICE, ...mains, ...topics];
   const byId = new Map(tags.map((t) => [t.id, t]));
@@ -40,6 +52,7 @@ export const loadSite = (errors: string[]): Site => {
     const ids = new Set([...(target ? [ACTION.id] : []), ...raw.tags.map((id) => parents.get(id) ?? id), ...raw.tags]);
     for (const id of raw.tags) if (!byId.has(id)) bad(`タグ「${id}」は taxonomy.json にない`);
     const own = tags.filter((t) => ids.has(t.id));
+    const links = [...sourceText.matchAll(/\]\((https:\/\/[^\s)]+)\)/g)].map((m) => m[1]);
     const item: Item = {
       url: `/${date}/${raw.slug}/`,
       title: raw.title,
@@ -51,8 +64,9 @@ export const loadSite = (errors: string[]): Site => {
       html: blocks(body),
       sources: inline(sourceText),
       summary: plain(body.find((l) => l.trim() && !/^(```|\||- |\d+\. )/.test(l)) || ''),
+      counts: countsOf(links[0], numbers[links[0]]),
     };
-    const urls = [...sourceText.matchAll(/\]\((https:\/\/[^\s)]+)\)/g)].map((m) => new URL(m[1]));
+    const urls = links.map((url) => new URL(url));
     const onlyX = urls.length > 0 && urls.every((u) => u.hostname === 'x.com');
     const rules: [broken: boolean, message: string][] = [
       [!/^[a-z0-9-]+$/.test(raw.slug), `URL「${raw.slug}」に使えるのは、英小文字・数字・ハイフンに限る`],
@@ -90,6 +104,7 @@ export const loadSite = (errors: string[]): Site => {
     items,
     byTag,
     latest: items[0]?.date || '',
+    repos: { date: countedOn, list: repos.flatMap((r) => (notes[r.name] ? [{ ...r, note: notes[r.name] }] : [])) },
   };
 };
 

@@ -94,6 +94,9 @@ h1:not(.hide) + .views {
   .tags a:not(.hot) {
     display: none;
   }
+  .n {
+    margin-left: 0;
+  }
 }
 .col:has([value="time"]:checked) {
   section {
@@ -138,7 +141,7 @@ h1:not(.hide) + .views {
     font-weight: 600;
     line-height: 1.65;
   }
-  :is(.ic, .art, .sum, .todo),
+  :is(.ic, .art, .sum, .todo, .n),
   .tags a:not(.hot) {
     display: none;
   }

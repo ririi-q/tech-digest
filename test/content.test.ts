@@ -30,6 +30,36 @@ test('外部のリンクを新しいタブで開く', () => {
   for (const link of links) assert.match(link, /target="_blank"/);
 });
 
+const withNumbers = () => {
+  const content = copyContent();
+  const write = (file: string, data: unknown) => fs.writeFileSync(`${content}/${file}`, JSON.stringify(data));
+  fs.writeFileSync(`${content}/posts/2027-01-02.md`, post({ body: `本文。\n\n${SOURCE}、[補足](https://example.com/b)` }));
+  write('numbers.json', {
+    'https://example.com/a': { hatena: 1234, hn: 56, thread: '7', date: '2027-01-02' },
+    'https://example.com/b': { hatena: 9999 },
+  });
+  write('notes.json', { 'a/shown': '説明', 'a/excluded': '' });
+  const repo = { stars: 9876, created: '2027-01-01', language: 'Rust' };
+  write('repos.json', { date: '2027-01-02', repos: ['a/shown', 'a/excluded', 'a/unknown'].map((name) => ({ ...repo, name })) });
+  return build(content);
+};
+
+test('最初の出典の反響の数だけを、一覧と記事に表示する', () => {
+  const { out } = withNumbers();
+  assert.match(fs.readFileSync(`${out}/2027-01-02/index.html`, 'utf8'), /はてブ 1,234/);
+  assert.doesNotMatch(fs.readFileSync(`${out}/2027-01-02/index.html`, 'utf8'), /9,999/);
+  const item = fs.readFileSync(`${out}/2027-01-02/a/index.html`, 'utf8');
+  assert.match(item, /b\.hatena\.ne\.jp\/entry\/s\/example\.com\/a/);
+  assert.match(item, /item\?id=7/);
+});
+
+test('説明を付けたリポジトリだけを掲載する', () => {
+  const { out } = withNumbers();
+  const page = fs.readFileSync(`${out}/repos/index.html`, 'utf8');
+  assert.match(page, /a\/shown/);
+  assert.doesNotMatch(page, /a\/(excluded|unknown)/);
+});
+
 const REJECTED: [name: string, text: string, message: RegExp, file?: string][] = [
   ['出典なし', post({ body: '本文。' }), /出典がない/],
   ['X だけの出典で未確認の行なし', post({ body: '本文。\n\n出典：[投稿](https://x.com/a/status/1)' }), /未確認の行がない/],

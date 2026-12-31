@@ -1,9 +1,9 @@
 import { LIMIT, RESTORE_VIEW } from '../config.ts';
-import { dayLabel } from '../lib/content.ts';
+import { asOf, dayLabel } from '../lib/content.ts';
 import { esc, inline, plain } from '../lib/markdown.ts';
 import type { Item, Page, Site, Tag } from '../lib/types.ts';
 import { html } from './html.ts';
-import { action, days, icon, tagLinks } from './parts.ts';
+import { action, days, icon, reactions, repoList, tagLinks } from './parts.ts';
 import { shell } from './shell.ts';
 
 export const buildPages = (site: Site): Page[] => [
@@ -11,6 +11,7 @@ export const buildPages = (site: Site): Page[] => [
   ...site.tags.flatMap((t) => listPages(site, site.byTag.get(t.id) || [], t)),
   ...[...Map.groupBy(site.items, (i) => i.date)].map(([date, items]) => dayPage(site, date, items)),
   ...site.items.map((i, at) => itemPage(site, i, site.items[at - 1], site.items[at + 1])),
+  reposPage(site),
   tagsPage(site),
   aboutPage(site),
   notFoundPage(site),
@@ -89,7 +90,7 @@ const itemPage = (site: Site, item: Item, newer?: Item, older?: Item): Page => {
   const main = html`
     ${tagLinks(item)}
     <h1>${inline(item.title)}</h1>
-    <p class="meta"><a href="/${item.date}/">${dayLabel(item.date, '')}</a><span>出典：${item.sources}</span></p>
+    <p class="meta"><a href="/${item.date}/">${dayLabel(item.date, '')}</a><span>出典：${item.sources}</span>${reactions(item)}</p>
     ${action(item)}
     <div class="body">${item.html}</div>
     ${item.unverified && `<p class="note"><b>未確認</b>${inline(item.unverified)}</p>`}
@@ -112,6 +113,25 @@ const itemPage = (site: Site, item: Item, newer?: Item, older?: Item): Page => {
     color: item.face.color,
     description: item.summary,
     html: shell(site, { path: '', main, title }),
+  };
+};
+
+const reposPage = (site: Site): Page => {
+  const { date, list } = site.repos;
+  const week = new Date(Date.parse(date) - LIMIT.weekDays * 86_400_000).toISOString().slice(0, 10);
+  const { recent = [], older = [] } = Object.groupBy(list, (r) => (r.created >= week ? 'recent' : 'older'));
+  const title = 'リポジトリ';
+  const main = html`
+    <h1>${title}</h1>
+    <p class="meta repos-lead">GitHub の星の数。${asOf(date, site.latest)}。説明は開発元の記載の要約で、動作と安全性は未確認</p>
+    <section><h2>公開から ${LIMIT.weekDays} 日以内</h2>${repoList(recent.slice(0, LIMIT.repos))}</section>
+    <section><h2>公開から ${LIMIT.weekDays + 1}〜${LIMIT.monthDays} 日</h2>${repoList(older.slice(0, LIMIT.repos))}</section>`;
+  return {
+    url: '/repos/',
+    title,
+    kind: 'repos',
+    description: 'GitHub で星を集めている新しいリポジトリ',
+    html: shell(site, { path: '/repos/', main, title }),
   };
 };
 

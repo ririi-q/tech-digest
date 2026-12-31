@@ -230,7 +230,7 @@ dialog p:not(:empty) {
     z-index: 9;
     inset: auto 12px calc(12px + env(safe-area-inset-bottom));
     display: grid;
-    grid-auto-columns: 1fr;
+    grid-auto-columns: minmax(max-content, 1fr);
     grid-auto-flow: column;
     padding: 5px;
     border-radius: var(--radius-l);

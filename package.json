@@ -9,6 +9,7 @@
     "build": "node --disable-warning=ExperimentalWarning src/build.ts",
     "dev": "npm run build && node src/serve.ts",
     "collect": "node src/collect/main.ts",
+    "numbers": "node src/collect/numbers.ts",
     "fix": "biome check --write .",
     "check": "biome ci . && tsc && node --test test/*.test.ts && node --test test/lighthouse.ts",
     "prepare": "git config core.hooksPath .githooks || true"

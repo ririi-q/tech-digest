@@ -7,6 +7,7 @@ import { icon } from './parts.ts';
 const SEARCH = 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20.500 20.500';
 const BAR = [
   { path: '/', name: '最新', icon: 'M4 6h16M4 12h16M4 18h10' },
+  { path: '/repos/', name: 'リポジトリ', icon: 'M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z' },
   { path: '/t/action/', name: '要対応', icon: 'M4 12.5l5 5L20 6.5' },
   { path: '/t/', name: 'タグ', icon: 'M9 4 7 20M17 4l-2 16M4 9h17M3 15h17' },
 ];
@@ -32,8 +33,9 @@ export const shell = (site: Site, { path, main, title }: Parts) => {
       <aside>
         <a class="name" href="/"><img src="/favicon.svg" width="22" height="22" alt=""><b>${site.info.name}</b></a>
         <button class="find" type="button" aria-keyshortcuts="Meta+K Control+K">${line(SEARCH)}検索<kbd>⌘K</kbd></button>
-        <nav class="side" aria-label="タグ">
+        <nav class="side" aria-label="一覧">
           <a href="/"${current('/')}>すべて</a>
+          <a href="/repos/"${current('/repos/')}>リポジトリ</a>
           ${mains.map(link)}
           <hr>
           ${small.map(link)}

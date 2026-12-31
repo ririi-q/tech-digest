@@ -32,6 +32,16 @@ export type Source = {
 
 export type State = Record<string, { version: string; date: string; due: { date: string; cycle: string }[] }>;
 
+export type Reaction = { hatena?: number; hn?: number; thread?: string; stars?: number; date?: string };
+
+export type Numbers = Record<string, Reaction>;
+
+export type Repo = { name: string; stars: number; created: string; language: string };
+
+export type Count = { name: string; short: string; value: number; url: string; date: string };
+
+export type Repos = { date: string; repos: Repo[] };
+
 export type RawItem = { title: string; tags: string[]; slug: string; body: string[] };
 
 export type Tag = Pick<Topic, 'id' | 'name' | 'letter' | 'ink' | 'own'> & { color: string; icon?: string; main?: boolean };
@@ -47,9 +57,12 @@ export type Item = {
   html: string;
   sources: string;
   summary: string;
+  counts: Count[];
 };
 
 export type SiteInfo = { name: string; tagline: string; description: string; url: string; repository: string };
+
+export type NotedRepo = Repo & { note: string };
 
 export type Site = {
   info: SiteInfo;
@@ -60,5 +73,6 @@ export type Site = {
   items: Item[];
   byTag: Map<string, Item[]>;
   latest: string;
+  repos: { date: string; list: NotedRepo[] };
 };
 export type Page = { url: string; title: string; kind: string; html: string; color?: string; description?: string };

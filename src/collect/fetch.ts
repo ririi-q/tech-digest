@@ -61,6 +61,15 @@ const robotsOf = ({ host, origin }: URL) => {
   return loading;
 };
 
+export const apiGet = async <T>(address: string): Promise<T> => {
+  const body = await queued(new URL(address).host, async () => {
+    const r = await request(address);
+    if (!r.ok) throw Error(`HTTP ${r.status}`);
+    return r.text();
+  });
+  return JSON.parse(body);
+};
+
 export const politeGet = async (address: string) => {
   const url = new URL(address);
   if (!isAllowed(await robotsOf(url), url.pathname + url.search)) throw Error('robots.txt で禁止');

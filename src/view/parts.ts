@@ -1,6 +1,6 @@
-import { dayLabel } from '../lib/content.ts';
+import { asOf, dayLabel } from '../lib/content.ts';
 import { esc, inline } from '../lib/markdown.ts';
-import type { Item, Site, Tag } from '../lib/types.ts';
+import type { Item, NotedRepo, Site, Tag } from '../lib/types.ts';
 import { html } from './html.ts';
 
 const mark = (t: Tag) => {
@@ -13,11 +13,34 @@ export const icon = (t: Tag) => `<span class="ic${t.ink ? ' k' : ''}" style="--c
 
 const artwork = (t: Tag) => `<span class="art" style="--c:${t.color}" aria-hidden="true">${mark(t)}</span>`;
 
-export const tagLinks = (i: Item) =>
-  `<p class="tags">${i.tags.map((t) => `<a${t.id === 'action' ? ' class="hot"' : ''} href="/t/${t.id}/">${esc(t.name)}</a>`).join('')}</p>`;
+const number = (n: number) => n.toLocaleString('ja-JP');
+
+const counts = (i: Item) =>
+  i.counts.length > 0 && `<span class="n">${i.counts.map((c) => `<span title="${c.name}">${c.short} ${number(c.value)}</span>`).join('')}</span>`;
+
+export const tagLinks = (i: Item, inList = false) =>
+  `<p class="tags">${i.tags.map((t) => `<a${t.id === 'action' ? ' class="hot"' : ''} href="/t/${t.id}/">${esc(t.name)}</a>`).join('')}${(inList && counts(i)) || ''}</p>`;
 
 export const action = (i: Item) =>
   i.action && `<dl class="todo"><dt>対象</dt><dd>${inline(i.action.target)}</dd><dt>対応</dt><dd>${inline(i.action.todo)}</dd></dl>`;
+
+export const reactions = (i: Item) =>
+  i.counts.length > 0 &&
+  `<span>反響：${i.counts.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${c.name} ${number(c.value)}</a>`).join('、')}（${asOf(i.counts[0].date, i.date)}）</span>`;
+
+export const repoList = (list: NotedRepo[]) => html`
+  <ol class="repos">
+    ${list.map(
+      (r) => html`
+        <li>
+          <div>
+            <h3><a href="https://github.com/${esc(r.name)}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
+            <p>${esc(r.note)}</p>
+          </div>
+          <p class="n"><span title="星">★ ${number(r.stars)}</span><span>${esc(r.language)}</span></p>
+        </li>`,
+    )}
+  </ol>`;
 
 const card = (i: Item, lead = false) => html`
   <article${lead && ' class="lead"'} style="--c:${i.face.color}">
@@ -25,7 +48,7 @@ const card = (i: Item, lead = false) => html`
     <div>
       <h3><a href="${i.url}">${inline(i.title)}</a></h3>
       ${action(i) || `<p class="sum">${inline(i.summary)}</p>`}
-      ${tagLinks(i)}
+      ${tagLinks(i, true)}
     </div>
   </article>`;
 
