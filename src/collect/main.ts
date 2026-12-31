@@ -99,6 +99,7 @@ const [feeds, lifecycles, xEntries] = await Promise.all([
   xSource ? readFeed(xSource) : [],
 ]);
 const entries = feeds.flat();
+const site = loadSite([]);
 const published = publishedUrls();
 const ranked = rank(entries, published, taxonomy);
 const picked = ranked.filter((c) => !c.drop);
@@ -117,7 +118,7 @@ writeJson(`inbox/${args.date}.json`, {
   x,
   browser: sources.filter((s) => s.route === 'browser').map(({ id, url }) => ({ id, url })),
   search: taxonomy.categories.map(({ id, ask }) => ({ id, ask })),
-  suggestions: suggestDepth(loadSite([])),
+  suggestions: suggestDepth(site.topics, site.byTag, site.items.at(-1)?.date || args.date, args.date),
   dropped: dropped.map(({ title, url, score, drop }) => ({ title, url, score, drop })),
   health,
 });

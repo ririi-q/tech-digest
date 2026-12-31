@@ -34,10 +34,6 @@
     Consolas,
     monospace;
 }
-.srcp {
-  color: var(--ink2);
-  font-size: var(--text-s);
-}
 .tw {
   overflow-x: auto;
 }
@@ -129,35 +125,6 @@
   border-left: 1.5px solid var(--line);
   color: var(--ink2);
   font-size: var(--text-s);
-}
-.todo li {
-  border-bottom: 1px solid var(--line);
-}
-.todo li:last-child {
-  border: 0;
-}
-.todo label {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  gap: 14px;
-  padding: 13px 0;
-  cursor: pointer;
-}
-.todo label span > * {
-  display: block;
-  font-size: var(--text-m);
-  line-height: 1.65;
-}
-.todo label b {
-  font-size: var(--text-l);
-}
-.todo strong {
-  color: var(--ink2);
-  font-weight: 400;
-}
-.todo :checked + span {
-  color: var(--ink2);
-  text-decoration: line-through;
 }
 @media (max-width: 560px) {
   .bars .one {

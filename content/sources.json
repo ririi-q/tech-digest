@@ -331,5 +331,65 @@
   "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
   "tier": 2,
   "cat": "biz"
+ },
+ {
+  "id": "Smashing Magazine",
+  "url": "https://www.smashingmagazine.com/feed/",
+  "tier": 2,
+  "cat": "design"
+ },
+ {
+  "id": "WebKit",
+  "url": "https://webkit.org/feed/",
+  "tier": 1,
+  "cat": "design"
+ },
+ {
+  "id": "web.dev",
+  "url": "https://web.dev/static/blog/feed.xml",
+  "tier": 1,
+  "cat": "design"
+ },
+ {
+  "id": "CSS-Tricks",
+  "url": "https://css-tricks.com/feed/",
+  "tier": 2,
+  "cat": "design"
+ },
+ {
+  "id": "Nielsen Norman Group",
+  "url": "https://www.nngroup.com/feed/rss/",
+  "tier": 2,
+  "cat": "design"
+ },
+ {
+  "id": "Codrops",
+  "url": "https://tympanus.net/codrops/feed/",
+  "tier": 2,
+  "cat": "design"
+ },
+ {
+  "id": "Figma",
+  "url": "https://www.figma.com/blog/feed/atom.xml",
+  "tier": 1,
+  "cat": "design"
+ },
+ {
+  "id": "Josh W. Comeau",
+  "url": "https://www.joshwcomeau.com/rss.xml",
+  "tier": 2,
+  "cat": "design"
+ },
+ {
+  "id": "UX Collective",
+  "url": "https://uxdesign.cc/feed",
+  "tier": 2,
+  "cat": "design"
+ },
+ {
+  "id": "W3C",
+  "url": "https://www.w3.org/blog/feed/",
+  "tier": 1,
+  "cat": "design"
  }
 ]

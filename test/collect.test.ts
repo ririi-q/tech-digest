@@ -4,7 +4,7 @@ import { type Entry, inScope } from '../src/collect/feed.ts';
 import { isAllowed } from '../src/collect/fetch.ts';
 import { kindOf, rank } from '../src/collect/rank.ts';
 import { suggestDepth } from '../src/collect/review.ts';
-import type { Event, Issue, Item, Source, Topic } from '../src/lib/types.ts';
+import type { Source, Topic } from '../src/lib/types.ts';
 
 const vite: Topic = { id: 'vite', name: 'Vite', cat: 'lib', depth: 'core', alias: ['Vite'], color: '#000' };
 const taxonomy = { topics: [vite], kinds: {} };
@@ -67,17 +67,10 @@ test('対象の語がある収集元は、その語を含む項目に限る', ()
 });
 
 test('記事の頻度から、追う深さの変更を提案する', () => {
-  const months = Array.from({ length: 12 }, (_, i) => 100 + i);
-  const events = (n: number): Event[] => Array.from({ length: n }, () => ({ at: 111, date: '', text: '', item: {} as Item }));
-  const suggest = (depth: Topic['depth'], n: number, first = '0008-06-01') =>
-    suggestDepth({
-      topics: [{ ...vite, depth }],
-      timeline: new Map([['vite', events(n)]]),
-      months,
-      issues: [{ kind: 'day', id: first, year: Number(first.slice(0, 4)) } as Issue],
-    });
+  const suggest = (depth: Topic['depth'], n: number, first = '2026-01-01') =>
+    suggestDepth([{ ...vite, depth }], new Map([['vite', Array(n).fill({ date: '2026-12-30' })]]), first, '2026-12-31');
   assert.deepEqual(suggest('wide', 3), [{ topic: 'vite', from: 'wide', to: 'watch' }]);
   assert.deepEqual(suggest('watch', 0), [{ topic: 'vite', from: 'watch', to: 'wide' }]);
   assert.deepEqual(suggest('watch', 1), []);
-  assert.deepEqual(suggest('watch', 0, '0009-03-01'), []);
+  assert.deepEqual(suggest('watch', 0, '2026-11-01'), []);
 });

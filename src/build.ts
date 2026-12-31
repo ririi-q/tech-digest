@@ -26,10 +26,10 @@ const findErrors = (pages: Page[], files: Map<string, string | Buffer>) => {
 const errors: string[] = [];
 const site = loadSite(errors);
 const pages = buildPages(site);
-const css = styles(site);
+const css = styles();
 const js = script();
 const files = new Map<string, string | Buffer>([
-  ...pages.map((p): File => [filePath(p), document(p, site.info, css[0], js[0])]),
+  ...pages.map((p): File => [filePath(p), document(p, site.info, css[0], js[0], site.latest)]),
   css,
   js,
   ['_headers', headers([css[0], js[0]])],
@@ -51,4 +51,4 @@ for (const [name, body] of files) {
   fs.writeFileSync(target, body);
 }
 if (!site.info.url) console.warn('site.json の url が空のため、RSS・sitemap・OGP を省いた');
-console.log(`号 ${site.issues.length}、記事 ${site.items.length}、技術 ${site.topics.length}、ファイル ${files.size}`);
+console.log(`記事 ${site.items.length}、タグ ${site.tags.length}、ファイル ${files.size}`);

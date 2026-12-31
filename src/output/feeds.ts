@@ -1,13 +1,8 @@
 import { LIMIT } from '../config.ts';
 import { esc, plain } from '../lib/markdown.ts';
-import type { Issue, Page, Site } from '../lib/types.ts';
+import type { Page, Site } from '../lib/types.ts';
 import { html } from '../view/html.ts';
 import type { File } from './assets.ts';
-
-const publishedAt = (issue: Issue) => {
-  const [y, m = 12, d] = issue.id.split('-').map(Number);
-  return new Date(Date.UTC(y, d ? m - 1 : m, d || 0));
-};
 
 const rss = ({ info, items }: Site) => html`
   <?xml version="1.0" encoding="UTF-8"?>
@@ -23,7 +18,7 @@ const rss = ({ info, items }: Site) => html`
           <title>${esc(plain(i.title))}</title>
           <link>${info.url}${i.url}</link>
           <guid>${info.url}${i.url}</guid>
-          <pubDate>${publishedAt(i.issue).toUTCString()}</pubDate>
+          <pubDate>${new Date(i.date).toUTCString()}</pubDate>
           <description>${esc(i.summary)}</description>
         </item>`,
     )}
@@ -35,14 +30,14 @@ const sitemap = ({ info }: Site, pages: Page[]) => html`
     ${pages.filter((p) => p.kind !== 'missing').map((p) => `<url><loc>${info.url}${p.url}</loc></url>`)}
   </urlset>`;
 
-const llms = ({ info, issues, topics }: Site) =>
+const llms = ({ info, items, tags }: Site) =>
   [
     `# ${info.name}`,
     `> ${info.description}`,
-    '## 号',
-    ...issues.slice(0, LIMIT.feedItems).map((i) => `- [${i.label}](${info.url}${i.url}): ${plain(i.title)}`),
-    '## 技術',
-    ...topics.map((t) => `- [${t.name}](${info.url}/t/${t.id}/)`),
+    '## 記事',
+    ...items.slice(0, LIMIT.feedItems).map((i) => `- [${plain(i.title)}](${info.url}${i.url}): ${i.date}`),
+    '## タグ',
+    ...tags.map((t) => `- [${t.name}](${info.url}/t/${t.id}/)`),
     '',
   ].join('\n');
 

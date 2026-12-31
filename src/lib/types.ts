@@ -1,4 +1,4 @@
-export type Category = { id: string; name: string; in: string; out: string; ask: string[] };
+export type Category = { id: string; name: string; in: string; out: string; ask: string[]; color: string; icon: string };
 
 export type Topic = {
   id: string;
@@ -10,11 +10,11 @@ export type Topic = {
   icon?: string;
   letter?: string;
   ink?: boolean;
-  version?: string;
   eol?: string;
+  own?: boolean;
 };
 
-export type Taxonomy = { categories: Category[]; statuses: string[]; kinds: Record<string, string>; topics: Topic[] };
+export type Taxonomy = { categories: Category[]; kinds: Record<string, string>; topics: Topic[] };
 
 export type Source = {
   id: string;
@@ -32,42 +32,22 @@ export type Source = {
 
 export type State = Record<string, { version: string; date: string; due: { date: string; cycle: string }[] }>;
 
-export type RawItem = { title: string; date: string; status: string; topics: string[]; slug: string; body: string[] };
-export type RawSection = { name: string; body: string[]; items: RawItem[] };
+export type RawItem = { title: string; tags: string[]; slug: string; body: string[] };
+
+export type Tag = Pick<Topic, 'id' | 'name' | 'letter' | 'ink' | 'own'> & { color: string; icon?: string; main?: boolean };
 
 export type Item = {
   url: string;
   title: string;
   date: string;
-  status: string;
-  topics: Topic[];
+  tags: Tag[];
+  face: Tag;
+  action?: { target: string; todo: string };
   unverified: string;
   html: string;
   sources: string;
   summary: string;
-  issue: Issue;
-  isVoice: boolean;
-  at: number;
 };
-export type Section = { name: string; body: string[]; items: Item[] };
-export type Cover = { url: string; title: string; topic: Topic };
-export type Issue = {
-  url: string;
-  id: string;
-  kind: 'day' | 'month' | 'year';
-  label: string;
-  short: string;
-  title: string;
-  lead: string;
-  cover?: Cover;
-  year: number;
-  sections: Section[];
-  items: Item[];
-};
-
-export type Event = { at: number; date: string; text: string; item?: Item };
-export type Deadline = { at: number; date: string; topic: string; text: string };
-export type Urgent = { topic: string; name: string; to: string };
 
 export type SiteInfo = { name: string; tagline: string; description: string; url: string; repository: string };
 
@@ -76,13 +56,9 @@ export type Site = {
   categories: Category[];
   topics: Topic[];
   sources: Source[];
-  issues: Issue[];
+  tags: Tag[];
   items: Item[];
-  current: Issue;
-  year: number;
-  months: number[];
-  timeline: Map<string, Event[]>;
-  urgent: Urgent[];
-  deadlines: Deadline[];
+  byTag: Map<string, Item[]>;
+  latest: string;
 };
-export type Page = { url: string; title: string; kind: string; html: string; color?: string; description?: string; date?: string };
+export type Page = { url: string; title: string; kind: string; html: string; color?: string; description?: string };

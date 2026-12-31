@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import { esc } from '../lib/markdown.ts';
 import type { Page, SiteInfo } from '../lib/types.ts';
 import { html } from '../view/html.ts';
-import { RESTORE_SCROLL } from '../view/shell.ts';
 
 const PRERENDER = '{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}';
 
@@ -17,7 +16,7 @@ const card = (p: Page, { name, url, description }: SiteInfo) => html`
   <meta property="og:image" content="${url}/og.png">
   <meta name="twitter:card" content="summary_large_image">`;
 
-export const document = (p: Page, info: SiteInfo, css: string, js: string) => html`
+export const document = (p: Page, info: SiteInfo, css: string, js: string, latest: string) => html`
   <!DOCTYPE html>
   <html lang="ja">
   <head>
@@ -32,7 +31,7 @@ export const document = (p: Page, info: SiteInfo, css: string, js: string) => ht
     <script src="/${js}" defer></script>
     <script type="speculationrules">${PRERENDER}</script>
   </head>
-  <body class="${p.kind}"${p.color && ` style="--c:${p.color}"`}>${p.html}</body>
+  <body class="${p.kind}" data-latest="${latest}"${p.color && ` style="--c:${p.color}"`}>${p.html}</body>
   </html>`;
 
 const allowInline = (code: string) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
@@ -40,7 +39,7 @@ const allowInline = (code: string) => `'sha256-${createHash('sha256').update(cod
 const policy = () => {
   return [
     "default-src 'none'",
-    `script-src 'self' ${allowInline(PRERENDER)} ${allowInline(RESTORE_SCROLL)}`,
+    `script-src 'self' ${allowInline(PRERENDER)}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "connect-src 'self'",

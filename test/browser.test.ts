@@ -13,9 +13,8 @@ const KB = 1024;
 const { out } = build();
 const pages = pagesIn(out);
 const [article] = articlesIn(out);
-const issues = pages.filter((url) => /^\/\d{4}[^/]*\/$/.test(url));
-const topics = pages.filter((url) => /^\/t\/[^/]+\/$/.test(url));
-const samples = ['/', '/t/', topics[0], '/todo/', '/about/', '/archive/', '/404.html', issues[0], article];
+const days = pages.filter((url) => /^\/\d{4}-\d\d-\d\d\/$/.test(url));
+const samples = ['/', '/t/', '/t/action/', '/t/security/', '/about/', '/404.html', days[0], article];
 let browser: Browser;
 let site: Awaited<ReturnType<typeof serve>>;
 
@@ -43,13 +42,10 @@ for (const colorScheme of THEMES) {
     const wide: string[] = [];
     for (const url of [...pages, '/404.html']) {
       await page.goto(url);
-      for (const view of url === '/t/' ? ['wall', 'board'] : ['']) {
-        if (view) await page.locator(`label:has(#v-${view})`).click();
-        for (const width of WIDTHS) {
-          await page.setViewportSize({ width, height: 850 });
-          const excess = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-          if (excess > 0) wide.push(`${url} ${view} ${width}px：${excess}px`);
-        }
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 850 });
+        const excess = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (excess > 0) wide.push(`${url} ${width}px：${excess}px`);
       }
     }
     assert.deepEqual(wide, []);
@@ -62,8 +58,7 @@ for (const colorScheme of THEMES) {
       const found: string[] = [];
       for (const url of samples) {
         await page.goto(url);
-        if (url === '/t/') await page.locator('label:has(#v-board)').click();
-        if (url === '/todo/') await page.locator('[data-t]').first().check();
+        if (url === '/about/') await page.keyboard.press('ControlOrMeta+k');
         await page.evaluate(axe.source);
         const { violations } = await page.evaluate<AxeResults>('axe.run()');
         found.push(...violations.map((v) => `${url} ${v.id}：${v.nodes[0].html.slice(0, 160)} ${v.nodes[0].failureSummary} (${v.nodes.length})`));
@@ -73,45 +68,46 @@ for (const colorScheme of THEMES) {
   }
 }
 
-test('キーボードだけで、本文への移動・検索・分野の選択ができる', async () => {
+test('キーボードだけで、本文への移動と検索ができる', async () => {
   const { page } = await open();
   await page.goto('/');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'main');
   await page.keyboard.press('ControlOrMeta+k');
-  await page.keyboard.type('typescript');
-  await page.waitForSelector('#hits .row');
-  assert.match((await page.locator('[role=status]').textContent()) || '', /^\d+ 件$/);
-  await page.keyboard.press('Enter');
-  await page.waitForURL('**/t/typescript/');
-  await page.goto('/t/');
-  await page.locator('#f-all').focus();
+  await page.keyboard.type('セキュリティ');
+  await page.waitForSelector('.hits a');
+  assert.match((await page.locator('[role=status]').textContent()) || '', /^\d+ 件/);
   await page.keyboard.press('ArrowDown');
-  assert.equal(await page.locator('#f-ai').isChecked(), true);
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '/t/security/');
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/t/security/');
 });
 
-test('対応済みの印を保存する', async () => {
+test('前回より後の日付に、新着の印を付ける', async () => {
   const { page } = await open();
-  await page.goto('/todo/');
-  await page.locator('[data-t]').first().check();
+  await page.goto('/');
+  assert.equal(await page.locator('.new').count(), 0);
+  await page.evaluate((day) => {
+    localStorage.setItem('dram-last', day);
+    sessionStorage.clear();
+  }, days.toSorted().at(-2)?.slice(1, -1) || '');
   await page.reload();
-  assert.equal(await page.locator('[data-t]').first().isChecked(), true);
+  assert.equal(await page.locator('.new').count(), 1);
+  await page.reload();
+  assert.equal(await page.locator('.new').count(), 1);
 });
 
-test('JavaScript なしで、全文と分野の絞り込みを使える', async () => {
+test('JavaScript なしで、全文とタグの一覧を使える', async () => {
   const { page } = await open({ javaScriptEnabled: false });
   await page.goto(article);
   assert.match(await page.locator('main').innerText(), /出典/);
-  await page.goto('/t/');
-  const all = await page.locator('.wall > a:visible').count();
-  await page.locator('label:has(#f-security)').click();
-  const some = await page.locator('.wall > a:visible').count();
-  assert.ok(some > 0 && some < all);
+  await page.locator('.side a[href="/t/security/"]').click();
+  assert.ok((await page.locator('article').count()) > 0);
 });
 
 test('転送量が、ページ 30KB、JavaScript 5KB に収まる', async () => {
-  for (const url of ['/', '/t/', issues[0], article]) {
+  for (const url of ['/', '/t/', days[0], article]) {
     const { page } = await open();
     const sizes: { type: string; size: number }[] = [];
     page.on('requestfinished', async (r) => sizes.push({ type: r.resourceType(), size: (await r.sizes()).responseBodySize }));

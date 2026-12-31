@@ -9,12 +9,11 @@ export const PATHS = {
 };
 
 export const LIMIT = {
-  listItems: 45,
-  historyPerTopic: 40,
-  historyPerItem: 7,
-  dotsPerMonth: 4,
-  dotsPerBoard: 240,
+  pageItems: 40,
+  sideTags: 10,
+  recentDays: 30,
+  recentItems: 300,
+  related: 3,
   feedItems: 30,
-  archiveCovers: 60,
   cloudflareFreeFiles: 20_000,
 };
