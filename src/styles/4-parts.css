@@ -35,6 +35,9 @@
   font-size: var(--text-s);
   font-weight: 600;
 }
+.col h2 a {
+  padding-block: 4px;
+}
 .col h2 a:hover {
   color: var(--ink);
 }
@@ -135,6 +138,7 @@ article.lead {
 }
 .tags a {
   position: relative;
+  min-width: 24px;
   padding: 2px 0;
   color: var(--ink2);
   font-size: var(--text-s);
@@ -146,7 +150,7 @@ article.lead {
   text-underline-offset: 4px;
 }
 .tags .hot {
-  padding: 1px 9px;
+  padding: 2px 9px;
   border-radius: var(--radius-full);
   background: var(--hot-fill);
   color: var(--hot);

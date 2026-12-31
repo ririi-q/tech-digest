@@ -86,6 +86,29 @@ test('キーボードだけで、本文への移動と検索ができる', async
   await page.waitForURL('**/t/security/');
 });
 
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 1360, height: 900 },
+]) {
+  test(`${viewport.width}px：キーボードで選んだ項目が、固定の表示に隠れない`, async () => {
+    const { page } = await open({ viewport });
+    await page.goto('/');
+    await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.col a')].at(-1)?.focus());
+    const hidden: string[] = [];
+    for (let i = 0; i < 60; i++) {
+      await page.keyboard.press('Shift+Tab');
+      const covered = await page.evaluate(() => {
+        const link = document.activeElement as HTMLElement;
+        const { x, y, width, height } = link.getBoundingClientRect();
+        const top = document.elementFromPoint(x + width / 2, y + height / 2);
+        return top?.closest('.tool, .bar, h2') === link.closest('.tool, .bar, h2') ? '' : link.textContent;
+      });
+      if (covered) hidden.push(covered);
+    }
+    assert.deepEqual(hidden, []);
+  });
+}
+
 test('左右の矢印キーで、前後の記事へ移動する', async () => {
   const { page } = await open({ viewport: { width: 1360, height: 850 } });
   await page.goto('/');
