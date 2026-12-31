@@ -98,6 +98,23 @@ test('前回より後の日付に、新着の印を付ける', async () => {
   assert.equal(await page.locator('.new').count(), 1);
 });
 
+test('表示の切り替えが、ほかのタグでも続く', async () => {
+  for (const view of ['grid', 'time']) {
+    const { page } = await open({ viewport: { width: 320, height: 700 }, bypassCSP: true });
+    await page.goto('/');
+    await page.locator(`[name=view][value=${view}]`).check();
+    await page.goto('/t/security/');
+    assert.equal(await page.locator('[name=view]:checked').inputValue(), view);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), view);
+    await page.evaluate(axe.source);
+    const { violations } = await page.evaluate<AxeResults>('axe.run()');
+    assert.deepEqual(
+      violations.map((v) => `${view} ${v.id}：${v.nodes[0].html.slice(0, 160)}`),
+      [],
+    );
+  }
+});
+
 test('JavaScript なしで、全文とタグの一覧を使える', async () => {
   const { page } = await open({ javaScriptEnabled: false });
   await page.goto(article);

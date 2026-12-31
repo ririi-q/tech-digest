@@ -24,6 +24,7 @@
   --text-l: 16px;
   --text-xl: 20px;
   --text-2xl: clamp(26px, 2.6vw, 33px);
+  --text-3xl: 32px;
   --radius-s: 8px;
   --radius-m: 12px;
   --radius-l: 22px;
@@ -34,4 +35,5 @@
 body,
 [style*="--c"] {
   --accent: light-dark(oklch(from var(--c) min(l, 0.5) c h), oklch(from var(--c) max(l, 0.75) c h));
+  --tile: light-dark(oklch(from var(--c) 0.93 calc(c * 0.3) h), oklch(from var(--c) 0.31 calc(c * 0.5) h));
 }

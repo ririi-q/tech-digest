@@ -13,21 +13,17 @@ const BAR = [
 
 const line = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 
-const sideTags = (site: Site, current?: Tag) => {
-  const recent = (t: Tag) => (site.byTag.get(t.id) || []).slice(0, LIMIT.recentItems).filter((i) => i.date >= since).length;
+const sideTags = (site: Site) => {
   const since = new Date(Date.parse(site.latest) - LIMIT.recentDays * 86_400_000).toISOString().slice(0, 10);
-  const small = site.tags
-    .filter((t) => !t.main)
-    .sort((a, b) => recent(b) - recent(a))
-    .slice(0, LIMIT.sideTags);
-  if (current && !current.main && !small.includes(current)) small.push(current);
-  return { main: site.tags.filter((t) => t.main), small };
+  const recent = (t: Tag) => (site.byTag.get(t.id) || []).slice(0, LIMIT.recentItems).filter((i) => i.date >= since).length;
+  const { main = [], small = [] } = Object.groupBy(site.tags, (t) => (t.main ? 'main' : 'small'));
+  return { main, small: small.sort((a, b) => recent(b) - recent(a)) };
 };
 
-type Parts = { path: string; tag?: Tag; main: string; title: string };
+type Parts = { path: string; main: string; title: string };
 
-export const shell = (site: Site, { path, tag, main, title }: Parts) => {
-  const { main: mains, small } = sideTags(site, tag);
+export const shell = (site: Site, { path, main, title }: Parts) => {
+  const { main: mains, small } = sideTags(site);
   const current = (to: string) => to === path && ' aria-current="page"';
   const link = (t: Tag) => `<a href="/t/${t.id}/"${current(`/t/${t.id}/`) || ''}>${t.main ? '' : icon(t)}${esc(t.name)}</a>`;
   return html`
@@ -41,13 +37,12 @@ export const shell = (site: Site, { path, tag, main, title }: Parts) => {
           ${mains.map(link)}
           <hr>
           ${small.map(link)}
-          <a class="more" href="/t/"${current('/t/')}>すべてのタグ</a>
         </nav>
       </aside>
       <main id="main" tabindex="-1"><div class="col">${main}</div></main>
       <footer>
         <a href="/about/">Claude（AI）が執筆</a>
-        <a href="${site.info.repository}/issues/new?title=${encodeURIComponent(`誤りの連絡：${title}`)}">誤りの連絡</a>
+        <a href="${site.info.repository}/issues/new?title=${encodeURIComponent(`誤りの連絡：${title}`)}" target="_blank" rel="noopener">誤りの連絡</a>
         ${site.info.url && '<a href="/feed.xml">RSS</a>'}
       </footer>
       <nav class="bar" aria-label="画面">

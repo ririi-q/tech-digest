@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { RESTORE_VIEW } from '../config.ts';
 import { esc } from '../lib/markdown.ts';
 import type { Page, SiteInfo } from '../lib/types.ts';
 import { html } from '../view/html.ts';
@@ -39,7 +40,7 @@ const allowInline = (code: string) => `'sha256-${createHash('sha256').update(cod
 const policy = () => {
   return [
     "default-src 'none'",
-    `script-src 'self' ${allowInline(PRERENDER)}`,
+    `script-src 'self' ${allowInline(PRERENDER)} ${allowInline(RESTORE_VIEW)}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "connect-src 'self'",

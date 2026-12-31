@@ -8,7 +8,7 @@ export const SCORE = {
   kind: { security: 5, eol: 4, major: 4, release: 2, news: 2, patch: -3, pre: -4 } satisfies Record<Kind, number>,
   otherSource: 2,
   otherSourcesMax: 4,
-  hackerNews: [
+  points: [
     { points: 500, score: 3 },
     { points: 150, score: 2 },
   ],

@@ -11,7 +11,8 @@ export const inline = (s: string) =>
         ? `<code>${esc(part.slice(1, -1))}</code>`
         : esc(part)
             .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-            .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/[\w/-]+)\)/g, '<a href="$2">$1</a>'),
+            .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+            .replace(/\[([^\]]+)\]\((\/[\w/-]+)\)/g, '<a href="$2">$1</a>'),
     )
     .join('');
 

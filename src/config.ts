@@ -10,10 +10,11 @@ export const PATHS = {
 
 export const LIMIT = {
   pageItems: 40,
-  sideTags: 10,
   recentDays: 30,
   recentItems: 300,
   related: 3,
   feedItems: 30,
   cloudflareFreeFiles: 20_000,
 };
+
+export const RESTORE_VIEW = "document.querySelector('[name=view][value='+(localStorage['dram-view']||'list')+']')?.click()";

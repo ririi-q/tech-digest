@@ -1,395 +1,682 @@
 [
- {
-  "id": "Claude Code",
-  "url": "https://api.github.com/repos/anthropics/claude-code/releases?per_page=40",
-  "tier": 1,
-  "cat": "ai",
-  "topic": "claude"
- },
- {
-  "id": "Codex",
-  "url": "https://api.github.com/repos/openai/codex/releases?per_page=40",
-  "tier": 1,
-  "cat": "ai",
-  "topic": "openai"
- },
- {
-  "id": "MCP",
-  "url": "https://blog.modelcontextprotocol.io/index.xml",
-  "tier": 1,
-  "cat": "ai",
-  "topic": "mcp"
- },
- {
-  "id": "OpenAI",
-  "url": "https://openai.com/news/rss.xml",
-  "tier": 1,
-  "cat": "ai",
-  "topic": "openai"
- },
- {
-  "id": "Google DeepMind",
-  "url": "https://deepmind.google/blog/rss.xml",
-  "tier": 1,
-  "cat": "ai",
-  "topic": "gemini"
- },
- {
-  "id": "GitHub Changelog",
-  "url": "https://github.blog/changelog/feed/",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "github"
- },
- {
-  "id": "Node.js",
-  "url": "https://nodejs.org/en/feed/blog.xml",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "nodejs"
- },
- {
-  "id": "Bun",
-  "url": "https://bun.com/rss.xml",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "bun"
- },
- {
-  "id": "Next.js",
-  "url": "https://nextjs.org/feed.xml",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "nextjs"
- },
- {
-  "id": "React",
-  "url": "https://react.dev/rss.xml",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "react"
- },
- {
-  "id": "Hono",
-  "url": "https://api.github.com/repos/honojs/hono/releases?per_page=40",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "hono"
- },
- {
-  "id": "Vite",
-  "url": "https://api.github.com/repos/vitejs/vite/releases?per_page=40",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "vite"
- },
- {
-  "id": "npm",
-  "url": "https://api.github.com/repos/npm/cli/releases?per_page=40",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "npm"
- },
- {
-  "id": "Deno",
-  "url": "https://deno.com/feed",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "deno"
- },
- {
-  "id": "TypeScript",
-  "url": "https://devblogs.microsoft.com/typescript/feed/",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "typescript"
- },
- {
-  "id": "Rust",
-  "url": "https://blog.rust-lang.org/feed.xml",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "rust"
- },
- {
-  "id": "Go",
-  "url": "https://go.dev/blog/feed.atom",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "go"
- },
- {
-  "id": "Python",
-  "url": "https://blog.python.org/feeds/posts/default",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "python"
- },
- {
-  "id": "Cloudflare Changelog",
-  "url": "https://developers.cloudflare.com/changelog/rss/index.xml",
-  "tier": 1,
-  "cat": "infra",
-  "topic": "cloudflare"
- },
- {
-  "id": "Cloudflare Blog",
-  "url": "https://blog.cloudflare.com/rss/",
-  "tier": 1,
-  "cat": "infra",
-  "topic": "cloudflare"
- },
- {
-  "id": "AWS What's New",
-  "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
-  "tier": 1,
-  "cat": "infra",
-  "topic": "aws",
-  "only": "Lambda|Aurora|RDS|DynamoDB|S3\\b|ECS|EKS|Fargate|CloudFront|Athena|Bedrock|API Gateway|Step Functions|CDK|SAM\\b|EventBridge|SQS"
- },
- {
-  "id": "PostgreSQL",
-  "url": "https://www.postgresql.org/news.rss",
-  "tier": 1,
-  "cat": "infra",
-  "topic": "postgresql"
- },
- {
-  "id": "DuckDB",
-  "url": "https://duckdb.org/feed.xml",
-  "tier": 1,
-  "cat": "infra",
-  "topic": "duckdb"
- },
- {
-  "id": "Kubernetes",
-  "url": "https://kubernetes.io/feed.xml",
-  "tier": 1,
-  "cat": "infra",
-  "topic": "kubernetes"
- },
- {
-  "id": "arXiv cs.CL",
-  "url": "https://rss.arxiv.org/rss/cs.CL",
-  "tier": 1,
-  "cat": "ai",
-  "topic": "llm",
-  "gate": "corroborated"
- },
- {
-  "id": "Sebastian Raschka",
-  "url": "https://magazine.sebastianraschka.com/feed",
-  "tier": 2,
-  "cat": "ai",
-  "topic": "llm"
- },
- {
-  "id": "Hugging Face",
-  "url": "https://huggingface.co/blog/feed.xml",
-  "tier": 2,
-  "cat": "ai",
-  "topic": "llm",
-  "gate": "corroborated"
- },
- {
-  "id": "Linux Kernel",
-  "url": "https://www.kernel.org/feeds/kdist.xml",
-  "tier": 1,
-  "cat": "os",
-  "topic": "linux"
- },
- {
-  "id": "Phoronix",
-  "url": "https://www.phoronix.com/rss.php",
-  "tier": 2,
-  "cat": "os"
- },
- {
-  "id": "LWN",
-  "url": "https://lwn.net/headlines/rss",
-  "tier": 2,
-  "cat": "os"
- },
- {
-  "id": "Simon Willison",
-  "url": "https://simonwillison.net/atom/everything/",
-  "tier": 2,
-  "cat": "ai",
-  "voice": true
- },
- {
-  "id": "Armin Ronacher",
-  "url": "https://lucumr.pocoo.org/feed.xml",
-  "tier": 2,
-  "cat": "ai",
-  "voice": true
- },
- {
-  "id": "Mitchell Hashimoto",
-  "url": "https://mitchellh.com/feed.xml",
-  "tier": 2,
-  "cat": "os",
-  "voice": true
- },
- {
-  "id": "Hacker News",
-  "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=200&numericFilters=points%3E150",
-  "tier": 3,
-  "cat": "ai",
-  "signal": true
- },
- {
-  "id": "Publickey",
-  "url": "https://www.publickey1.jp/atom.xml",
-  "tier": 3,
-  "cat": "infra",
-  "signal": true
- },
- {
-  "id": "Anthropic News",
-  "url": "https://www.anthropic.com/news",
-  "tier": 1,
-  "cat": "ai",
-  "topic": "claude",
-  "route": "browser",
-  "why": "公式のフィードがない"
- },
- {
-  "id": "X",
-  "url": "https://hn.algolia.com/api/v1/search_by_date?query=twitter.com&restrictSearchableAttributes=url&tags=story&hitsPerPage=200&numericFilters=points%3E50",
-  "tier": 2,
-  "cat": "ai",
-  "route": "x",
-  "max": 10
- },
- {
-  "id": "Lobsters",
-  "url": "https://lobste.rs",
-  "tier": 3,
-  "cat": "dev",
-  "route": "none",
-  "why": "robots.txt が自動の取得と AI での利用を禁止している"
- },
- {
-  "id": "BleepingComputer",
-  "url": "https://www.bleepingcomputer.com/feed/",
-  "tier": 2,
-  "cat": "security"
- },
- {
-  "id": "JPCERT/CC",
-  "url": "https://www.jpcert.or.jp/rss/jpcert.rdf",
-  "tier": 1,
-  "cat": "security"
- },
- {
-  "id": "Google Security Blog",
-  "url": "https://security.googleblog.com/feeds/posts/default",
-  "tier": 1,
-  "cat": "security"
- },
- {
-  "id": "Chrome for Developers",
-  "url": "https://developer.chrome.com/static/blog/feed.xml",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "browser"
- },
- {
-  "id": "GitHub Blog",
-  "url": "https://github.blog/feed/",
-  "tier": 1,
-  "cat": "dev",
-  "topic": "github"
- },
- {
-  "id": "InfoQ",
-  "url": "https://www.infoq.com/feed/",
-  "tier": 2,
-  "cat": "dev"
- },
- {
-  "id": "IEEE Spectrum",
-  "url": "https://spectrum.ieee.org/feeds/feed.rss",
-  "tier": 2,
-  "cat": "os"
- },
- {
-  "id": "Ars Technica",
-  "url": "https://arstechnica.com/tech-policy/feed/",
-  "tier": 2,
-  "cat": "biz"
- },
- {
-  "id": "TechCrunch",
-  "url": "https://techcrunch.com/feed/",
-  "tier": 2,
-  "cat": "biz"
- },
- {
-  "id": "ITmedia NEWS",
-  "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
-  "tier": 2,
-  "cat": "biz"
- },
- {
-  "id": "Smashing Magazine",
-  "url": "https://www.smashingmagazine.com/feed/",
-  "tier": 2,
-  "cat": "design"
- },
- {
-  "id": "WebKit",
-  "url": "https://webkit.org/feed/",
-  "tier": 1,
-  "cat": "design"
- },
- {
-  "id": "web.dev",
-  "url": "https://web.dev/static/blog/feed.xml",
-  "tier": 1,
-  "cat": "design"
- },
- {
-  "id": "CSS-Tricks",
-  "url": "https://css-tricks.com/feed/",
-  "tier": 2,
-  "cat": "design"
- },
- {
-  "id": "Nielsen Norman Group",
-  "url": "https://www.nngroup.com/feed/rss/",
-  "tier": 2,
-  "cat": "design"
- },
- {
-  "id": "Codrops",
-  "url": "https://tympanus.net/codrops/feed/",
-  "tier": 2,
-  "cat": "design"
- },
- {
-  "id": "Figma",
-  "url": "https://www.figma.com/blog/feed/atom.xml",
-  "tier": 1,
-  "cat": "design"
- },
- {
-  "id": "Josh W. Comeau",
-  "url": "https://www.joshwcomeau.com/rss.xml",
-  "tier": 2,
-  "cat": "design"
- },
- {
-  "id": "UX Collective",
-  "url": "https://uxdesign.cc/feed",
-  "tier": 2,
-  "cat": "design"
- },
- {
-  "id": "W3C",
-  "url": "https://www.w3.org/blog/feed/",
-  "tier": 1,
-  "cat": "design"
- }
+  {
+    "id": "Claude Code",
+    "url": "https://api.github.com/repos/anthropics/claude-code/releases?per_page=40",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "claude"
+  },
+  {
+    "id": "Codex",
+    "url": "https://api.github.com/repos/openai/codex/releases?per_page=40",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "openai"
+  },
+  {
+    "id": "MCP",
+    "url": "https://blog.modelcontextprotocol.io/index.xml",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "mcp"
+  },
+  {
+    "id": "OpenAI",
+    "url": "https://openai.com/news/rss.xml",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "openai"
+  },
+  {
+    "id": "Google DeepMind",
+    "url": "https://deepmind.google/blog/rss.xml",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "gemini"
+  },
+  {
+    "id": "GitHub Changelog",
+    "url": "https://github.blog/changelog/feed/",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "github"
+  },
+  {
+    "id": "Node.js",
+    "url": "https://nodejs.org/en/feed/blog.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "nodejs"
+  },
+  {
+    "id": "Bun",
+    "url": "https://bun.com/rss.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "bun"
+  },
+  {
+    "id": "Next.js",
+    "url": "https://nextjs.org/feed.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "nextjs"
+  },
+  {
+    "id": "React",
+    "url": "https://react.dev/rss.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "react"
+  },
+  {
+    "id": "Hono",
+    "url": "https://api.github.com/repos/honojs/hono/releases?per_page=40",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "hono"
+  },
+  {
+    "id": "Vite",
+    "url": "https://api.github.com/repos/vitejs/vite/releases?per_page=40",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "vite"
+  },
+  {
+    "id": "npm",
+    "url": "https://api.github.com/repos/npm/cli/releases?per_page=40",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "npm"
+  },
+  {
+    "id": "Deno",
+    "url": "https://deno.com/feed",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "deno"
+  },
+  {
+    "id": "TypeScript",
+    "url": "https://devblogs.microsoft.com/typescript/feed/",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "typescript"
+  },
+  {
+    "id": "Rust",
+    "url": "https://blog.rust-lang.org/feed.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "rust"
+  },
+  {
+    "id": "Go",
+    "url": "https://go.dev/blog/feed.atom",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "go"
+  },
+  {
+    "id": "Python",
+    "url": "https://blog.python.org/feeds/posts/default",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "python"
+  },
+  {
+    "id": "Cloudflare Changelog",
+    "url": "https://developers.cloudflare.com/changelog/rss/index.xml",
+    "tier": 1,
+    "cat": "infra",
+    "topic": "cloudflare"
+  },
+  {
+    "id": "Cloudflare Blog",
+    "url": "https://blog.cloudflare.com/rss/",
+    "tier": 1,
+    "cat": "infra",
+    "topic": "cloudflare"
+  },
+  {
+    "id": "AWS What's New",
+    "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "tier": 1,
+    "cat": "infra",
+    "topic": "aws",
+    "only": "Lambda|Aurora|RDS|DynamoDB|S3\\b|ECS|EKS|Fargate|CloudFront|Athena|Bedrock|API Gateway|Step Functions|CDK|SAM\\b|EventBridge|SQS"
+  },
+  {
+    "id": "PostgreSQL",
+    "url": "https://www.postgresql.org/news.rss",
+    "tier": 1,
+    "cat": "infra",
+    "topic": "postgresql",
+    "only": "^PostgreSQL|CVE|[Ss]ecurity"
+  },
+  {
+    "id": "DuckDB",
+    "url": "https://duckdb.org/feed.xml",
+    "tier": 1,
+    "cat": "infra",
+    "topic": "duckdb"
+  },
+  {
+    "id": "Kubernetes",
+    "url": "https://kubernetes.io/feed.xml",
+    "tier": 1,
+    "cat": "infra",
+    "topic": "kubernetes"
+  },
+  {
+    "id": "arXiv cs.CL",
+    "url": "https://rss.arxiv.org/rss/cs.CL",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "llm",
+    "gate": "corroborated"
+  },
+  {
+    "id": "Sebastian Raschka",
+    "url": "https://magazine.sebastianraschka.com/feed",
+    "tier": 2,
+    "cat": "ai",
+    "topic": "llm"
+  },
+  {
+    "id": "Hugging Face",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "tier": 2,
+    "cat": "ai",
+    "topic": "llm",
+    "gate": "corroborated"
+  },
+  {
+    "id": "Linux Kernel",
+    "url": "https://www.kernel.org/feeds/kdist.xml",
+    "tier": 1,
+    "cat": "os",
+    "topic": "linux"
+  },
+  {
+    "id": "Phoronix",
+    "url": "https://www.phoronix.com/rss.php",
+    "tier": 2,
+    "cat": "os"
+  },
+  {
+    "id": "LWN",
+    "url": "https://lwn.net/headlines/rss",
+    "tier": 2,
+    "cat": "os"
+  },
+  {
+    "id": "Simon Willison",
+    "url": "https://simonwillison.net/atom/everything/",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "Armin Ronacher",
+    "url": "https://lucumr.pocoo.org/feed.xml",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "Mitchell Hashimoto",
+    "url": "https://mitchellh.com/feed.xml",
+    "tier": 2,
+    "cat": "os",
+    "voice": true
+  },
+  {
+    "id": "Hacker News",
+    "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=200&numericFilters=points%3E150",
+    "tier": 3,
+    "cat": "ai",
+    "signal": true
+  },
+  {
+    "id": "Publickey",
+    "url": "https://www.publickey1.jp/atom.xml",
+    "tier": 3,
+    "cat": "infra",
+    "signal": true
+  },
+  {
+    "id": "Anthropic News",
+    "url": "https://www.anthropic.com/news",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "claude",
+    "route": "browser",
+    "why": "公式のフィードがない"
+  },
+  {
+    "id": "X",
+    "url": "https://hn.algolia.com/api/v1/search_by_date?query=twitter.com&restrictSearchableAttributes=url&tags=story&hitsPerPage=200&numericFilters=points%3E50",
+    "tier": 2,
+    "cat": "ai",
+    "route": "x",
+    "max": 10
+  },
+  {
+    "id": "Lobsters",
+    "url": "https://lobste.rs",
+    "tier": 3,
+    "cat": "dev",
+    "route": "none",
+    "why": "robots.txt が自動の取得と AI での利用を禁止している"
+  },
+  {
+    "id": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/feed/",
+    "tier": 2,
+    "cat": "security"
+  },
+  {
+    "id": "JPCERT/CC",
+    "url": "https://www.jpcert.or.jp/rss/jpcert.rdf",
+    "tier": 1,
+    "cat": "security"
+  },
+  {
+    "id": "Google Security Blog",
+    "url": "https://security.googleblog.com/feeds/posts/default",
+    "tier": 1,
+    "cat": "security"
+  },
+  {
+    "id": "Chrome for Developers",
+    "url": "https://developer.chrome.com/static/blog/feed.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "browser"
+  },
+  {
+    "id": "GitHub Blog",
+    "url": "https://github.blog/feed/",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "github"
+  },
+  {
+    "id": "InfoQ",
+    "url": "https://www.infoq.com/feed/",
+    "tier": 2,
+    "cat": "dev"
+  },
+  {
+    "id": "IEEE Spectrum",
+    "url": "https://spectrum.ieee.org/feeds/feed.rss",
+    "tier": 2,
+    "cat": "os"
+  },
+  {
+    "id": "Ars Technica",
+    "url": "https://arstechnica.com/tech-policy/feed/",
+    "tier": 2,
+    "cat": "biz"
+  },
+  {
+    "id": "TechCrunch",
+    "url": "https://techcrunch.com/feed/",
+    "tier": 2,
+    "cat": "biz"
+  },
+  {
+    "id": "ITmedia NEWS",
+    "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
+    "tier": 2,
+    "cat": "biz"
+  },
+  {
+    "id": "Smashing Magazine",
+    "url": "https://www.smashingmagazine.com/feed/",
+    "tier": 2,
+    "cat": "design"
+  },
+  {
+    "id": "WebKit",
+    "url": "https://webkit.org/feed/",
+    "tier": 1,
+    "cat": "design"
+  },
+  {
+    "id": "web.dev",
+    "url": "https://web.dev/static/blog/feed.xml",
+    "tier": 1,
+    "cat": "design"
+  },
+  {
+    "id": "CSS-Tricks",
+    "url": "https://css-tricks.com/feed/",
+    "tier": 2,
+    "cat": "design"
+  },
+  {
+    "id": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/feed/rss/",
+    "tier": 2,
+    "cat": "design"
+  },
+  {
+    "id": "Codrops",
+    "url": "https://tympanus.net/codrops/feed/",
+    "tier": 2,
+    "cat": "design"
+  },
+  {
+    "id": "Figma",
+    "url": "https://www.figma.com/blog/feed/atom.xml",
+    "tier": 1,
+    "cat": "design"
+  },
+  {
+    "id": "Josh W. Comeau",
+    "url": "https://www.joshwcomeau.com/rss.xml",
+    "tier": 2,
+    "cat": "design"
+  },
+  {
+    "id": "UX Collective",
+    "url": "https://uxdesign.cc/feed",
+    "tier": 2,
+    "cat": "design"
+  },
+  {
+    "id": "W3C",
+    "url": "https://www.w3.org/blog/feed/",
+    "tier": 1,
+    "cat": "design"
+  },
+  {
+    "id": "Superpowers",
+    "url": "https://api.github.com/repos/obra/superpowers/releases?per_page=20",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "harness"
+  },
+  {
+    "id": "pstack",
+    "url": "https://api.github.com/repos/cursor/plugins/commits?path=pstack&per_page=40",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "harness",
+    "only": "^feat"
+  },
+  {
+    "id": "Matt Pocock Skills",
+    "url": "https://api.github.com/repos/mattpocock/skills/releases?per_page=20",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "harness"
+  },
+  {
+    "id": "Agent Skills",
+    "url": "https://api.github.com/repos/addyosmani/agent-skills/releases?per_page=20",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "harness",
+    "gate": "talk"
+  },
+  {
+    "id": "skills CLI",
+    "url": "https://api.github.com/repos/vercel-labs/skills/releases?per_page=20",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "harness",
+    "gate": "talk"
+  },
+  {
+    "id": "Pi",
+    "url": "https://api.github.com/repos/earendil-works/pi/releases?per_page=20",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "harness",
+    "gate": "talk"
+  },
+  {
+    "id": "Cursor",
+    "url": "https://cursor.com/changelog/rss.xml",
+    "tier": 1,
+    "cat": "ai",
+    "topic": "harness"
+  },
+  {
+    "id": "Matt Pocock",
+    "url": "https://www.aihero.dev/rss.xml",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "Jesse Vincent",
+    "url": "https://blog.fsck.com/feed/feed.xml",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "Addy Osmani",
+    "url": "https://addyo.substack.com/feed",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "Geoffrey Huntley",
+    "url": "https://ghuntley.com/rss/",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "Mario Zechner",
+    "url": "https://mariozechner.at/rss.xml",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "Peter Steinberger",
+    "url": "https://steipete.me/rss.xml",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "laiso",
+    "url": "https://blog.lai.so/rss/",
+    "tier": 2,
+    "cat": "ai",
+    "voice": true
+  },
+  {
+    "id": "Martin Fowler",
+    "url": "https://martinfowler.com/feed.atom",
+    "tier": 2,
+    "cat": "dev",
+    "voice": true
+  },
+  {
+    "id": "Latent Space",
+    "url": "https://www.latent.space/feed",
+    "tier": 2,
+    "cat": "ai"
+  },
+  {
+    "id": "Skill Leaderboard",
+    "url": "https://www.skillleaderboard.com/",
+    "tier": 2,
+    "cat": "ai",
+    "topic": "harness",
+    "route": "browser"
+  },
+  {
+    "id": "Solid",
+    "url": "https://api.github.com/repos/solidjs/solid/releases?per_page=40",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "solid",
+    "only": "^solid-js@"
+  },
+  {
+    "id": "Vue",
+    "url": "https://blog.vuejs.org/feed.rss",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "vue"
+  },
+  {
+    "id": "Nuxt",
+    "url": "https://nuxt.com/blog/rss.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "vue"
+  },
+  {
+    "id": "Svelte",
+    "url": "https://svelte.dev/blog/rss.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "svelte"
+  },
+  {
+    "id": "Astro",
+    "url": "https://astro.build/rss.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "astro"
+  },
+  {
+    "id": "Ruby",
+    "url": "https://www.ruby-lang.org/en/feeds/news.rss",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "ruby"
+  },
+  {
+    "id": "Zig",
+    "url": "https://ziglang.org/devlog/index.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "zig"
+  },
+  {
+    "id": "Blood",
+    "url": "https://api.github.com/repos/anomalyco/blood/releases?per_page=20",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "blood"
+  },
+  {
+    "id": "Swift",
+    "url": "https://www.swift.org/atom.xml",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "swift"
+  },
+  {
+    "id": "Kotlin",
+    "url": "https://blog.jetbrains.com/kotlin/feed/",
+    "tier": 1,
+    "cat": "dev",
+    "topic": "kotlin",
+    "only": "Kotlin (\\d|Toolchain|Multiplatform)|Released|Security"
+  },
+  {
+    "id": "TanStack",
+    "url": "https://tanstack.com/rss.xml",
+    "tier": 1,
+    "cat": "dev"
+  },
+  {
+    "id": "gaipack",
+    "url": "https://www.gaipack.ai/blog/feed.xml",
+    "tier": 2,
+    "cat": "ai"
+  },
+  {
+    "id": "LayerX",
+    "url": "https://tech.layerx.co.jp/feed",
+    "tier": 2,
+    "cat": "ai"
+  },
+  {
+    "id": "DevelopersIO",
+    "url": "https://dev.classmethod.jp/feed/",
+    "tier": 2,
+    "cat": "infra"
+  },
+  {
+    "id": "DeNA",
+    "url": "https://engineering.dena.com/blog/index.xml",
+    "tier": 2,
+    "cat": "infra"
+  },
+  {
+    "id": "サイバーエージェント",
+    "url": "https://developers.cyberagent.co.jp/blog/feed/",
+    "tier": 2,
+    "cat": "dev"
+  },
+  {
+    "id": "LINEヤフー",
+    "url": "https://techblog.lycorp.co.jp/ja/feed/index.xml",
+    "tier": 2,
+    "cat": "dev"
+  },
+  {
+    "id": "ZOZO",
+    "url": "https://techblog.zozo.com/feed",
+    "tier": 2,
+    "cat": "dev"
+  },
+  {
+    "id": "サイボウズ",
+    "url": "https://blog.cybozu.io/feed",
+    "tier": 2,
+    "cat": "dev"
+  },
+  {
+    "id": "SmartHR",
+    "url": "https://tech.smarthr.jp/feed",
+    "tier": 2,
+    "cat": "dev"
+  },
+  {
+    "id": "gihyo.jp",
+    "url": "https://gihyo.jp/feed/rss2",
+    "tier": 2,
+    "cat": "dev"
+  },
+  {
+    "id": "CodeZine",
+    "url": "https://codezine.jp/rss/new/20/index.xml",
+    "tier": 2,
+    "cat": "dev"
+  },
+  {
+    "id": "GMO Flatt Security",
+    "url": "https://blog.flatt.tech/feed",
+    "tier": 2,
+    "cat": "security"
+  },
+  {
+    "id": "piyolog",
+    "url": "https://piyolog.hatenadiary.jp/feed",
+    "tier": 2,
+    "cat": "security"
+  },
+  {
+    "id": "はてなブックマーク",
+    "url": "https://b.hatena.ne.jp/hotentry/it.rss",
+    "tier": 3,
+    "cat": "dev",
+    "signal": true
+  }
 ]

@@ -22,7 +22,8 @@ const TIER_LABEL = ['', '公式', '専門の媒体'];
 const DEPTH_LABEL: Record<Topic['depth'], string> = { core: '常に追う技術', watch: '追う技術', wide: '' };
 const SECURITY =
   /CVE-|vulnerab|security (release|update|fix|advisory|patch)|memory corruption|remote code execution|\bRCE\b|backdoor|compromised|exploit|zero[- ]day|\b0[- ]day|privilege escalation|gives (you )?root|root (access|shell)|supply[- ]chain attack|breach|\bflaws?\b|weakness|cyber ?attack|脆弱性|侵害|流出|サイバー攻撃/i;
-const NOISE = /^(webinar|presentation|podcast|sponsored|article)\b|\b(top|best|worst|favou?rite)\b.*\b20\d\d\b|year in review|^security updates for/i;
+const NOISE =
+  /^(ask hn|webinar|presentation|podcast|sponsored|article)\b|\b(top|best|worst|favou?rite)\b.*\b20\d\d\b|year in review|^security updates for|(参加|出展|登壇|協賛|開催)(レポート|記)|インターン|ランキング|インタビュー/i;
 const END_OF_LIFE = /deprecat|end[- ]of[- ](life|support)|sunset|retir(e|ing)|shut(ting)? down|サポート終了/i;
 const PRERELEASE = /\b(alpha|nightly|canary|rc\.?\d|release candidate)\b/i;
 const VERSION = /(?:^|[^\d.])v?(\d+\.\d+(?:\.\d+)?)(-?(?:alpha|beta|rc|canary|next|pre)[\w.]*)?/i;
@@ -49,9 +50,15 @@ const topicMatcher = (topics: Topic[]) => {
   return (e: Entry) => (e.source.topic ? topics.find((t) => t.id === e.source.topic) : patterns.find((p) => p.pattern.test(e.title))?.topic);
 };
 
+const repositoryOf = (url: string) => url.match(/github\.com\/([^/]+\/[^/]+)\/releases\//)?.[1];
+const areRivals = (g: Group, url: string) => {
+  const repository = repositoryOf(url);
+  return Boolean(repository) && g.entries.some((e) => (repositoryOf(e.url) || repository) !== repository);
+};
+
 const isSameStory = (g: Group, url: string, next: Omit<Group, 'entries'>) => {
   if (g.entries.some((e) => e.url === url)) return true;
-  if (g.topic !== next.topic) return false;
+  if (g.topic !== next.topic || areRivals(g, url)) return false;
   if (next.topic && next.version && g.version === next.version) return true;
   return Math.min(next.words.size, g.words.size) > 3 && overlap(next.words, g.words) >= 0.6;
 };
@@ -72,7 +79,7 @@ const score = ({ entries, topic }: Group, kind: Kind, kindLabels: Record<string,
   const [first] = entries;
   const others = new Set(entries.map((e) => e.source.id)).size - 1;
   const points = Math.max(...entries.map((e) => e.points));
-  const hot = SCORE.hackerNews.find((h) => points >= h.points);
+  const hot = SCORE.points.find((h) => points >= h.points);
   const known = topic && !entries.every((e) => e.source.signal);
   const parts: [number, string][] = [
     [SCORE.tier[first.source.tier], TIER_LABEL[first.source.tier]],
@@ -80,7 +87,7 @@ const score = ({ entries, topic }: Group, kind: Kind, kindLabels: Record<string,
     [SCORE.kind[kind], kindLabels[kind]],
     [first.source.voice ? SCORE.voice : 0, '発言'],
     [Math.min(SCORE.otherSourcesMax, others * SCORE.otherSource), `ほか ${others} 件の収集元`],
-    [hot?.score || 0, `Hacker News ${points} 点`],
+    [hot?.score || 0, `反響 ${points}`],
   ];
   const used = parts.filter(([n]) => n);
   return { total: used.reduce((sum, [n]) => sum + n, 0), why: used.map(([n, label]) => `${n > 0 ? '+' : ''}${n} ${label}`), points, others };

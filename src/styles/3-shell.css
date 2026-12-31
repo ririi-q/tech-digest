@@ -29,7 +29,7 @@ aside {
   overflow-y: auto;
   width: var(--side);
   padding: 24px 14px 24px 16px;
-  scrollbar-width: none;
+  scrollbar-width: thin;
 }
 .name {
   display: flex;
@@ -80,8 +80,8 @@ kbd {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 34px;
-  padding: 4px 11px;
+  min-height: 31px;
+  padding: 3px 11px;
   border-radius: var(--radius-s);
   font-size: var(--text-m);
   font-weight: 500;
@@ -102,9 +102,6 @@ kbd {
 }
 .side .ic {
   --s: 22px;
-}
-.side .more {
-  color: var(--ink2);
 }
 main {
   view-transition-name: main;

@@ -1,4 +1,4 @@
-import { LIMIT } from '../config.ts';
+import { LIMIT, RESTORE_VIEW } from '../config.ts';
 import { dayLabel } from '../lib/content.ts';
 import { esc, inline, plain } from '../lib/markdown.ts';
 import type { Item, Page, Site, Tag } from '../lib/types.ts';
@@ -16,6 +16,18 @@ export const buildPages = (site: Site): Page[] => [
   notFoundPage(site),
 ];
 
+const VIEWS = [
+  { id: 'list', name: 'リスト' },
+  { id: 'grid', name: 'グリッド' },
+  { id: 'time', name: '年表' },
+];
+const views = html`
+  <fieldset class="views">
+    <legend class="hide">表示</legend>
+    ${VIEWS.map(({ id, name }, n) => `<label><input type="radio" name="view" value="${id}"${n ? '' : ' checked'}>${name}</label>`)}
+  </fieldset>
+  <script>${RESTORE_VIEW}</script>`;
+
 const listPages = (site: Site, items: Item[], tag?: Tag): Page[] => {
   const { info } = site;
   const count = Math.ceil(items.length / LIMIT.pageItems);
@@ -30,6 +42,7 @@ const listPages = (site: Site, items: Item[], tag?: Tag): Page[] => {
     const title = isHome ? `${info.name}｜${info.tagline}` : name;
     const main = html`
       <h1${isHome && ' class="hide"'}>${isHome ? info.tagline : esc(name)}</h1>
+      ${views}
       ${days(site, items.slice(at * LIMIT.pageItems, n * LIMIT.pageItems), { lead: isHome })}
       ${
         count > 1 &&
@@ -44,7 +57,7 @@ const listPages = (site: Site, items: Item[], tag?: Tag): Page[] => {
       kind: isHome ? 'home' : 'list',
       color: tag?.color || items[0].face.color,
       description: tag ? `${tag.name}の記事 ${items.length} 件` : info.description,
-      html: shell(site, { path: urlOf(1), tag, main, title }),
+      html: shell(site, { path: urlOf(1), main, title }),
     };
   });
 };
@@ -128,7 +141,7 @@ const aboutPage = (site: Site): Page => {
       <dt>執筆</dt><dd>Claude（AI）</dd>
       <dt>更新</dt><dd>毎朝</dd>
       <dt>未確認</dt><dd>出典で確認できなかった点を、記事ごとに記載</dd>
-      <dt>誤りの連絡</dt><dd><a href="${site.info.repository}/issues">GitHub の Issue</a></dd>
+      <dt>誤りの連絡</dt><dd><a href="${site.info.repository}/issues" target="_blank" rel="noopener">GitHub の Issue</a></dd>
     </dl>
     <h2>大きなタグ</h2>
     <div class="tw" tabindex="0" role="region" aria-label="大きなタグの一覧"><table>
@@ -144,7 +157,7 @@ const aboutPage = (site: Site): Page => {
           .map((s) => {
             const link = s.route === 'x' ? 'https://x.com' : new URL(s.url).origin;
             const route = ROUTES[s.route || (/api\.|algolia/.test(s.url) ? 'api' : 'feed')];
-            return `<tr><td><a href="${esc(link)}">${esc(s.id)}</a></td><td>${TIERS[s.tier]}</td><td>${route}</td></tr>`;
+            return `<tr><td><a href="${esc(link)}" target="_blank" rel="noopener">${esc(s.id)}</a></td><td>${TIERS[s.tier]}</td><td>${route}</td></tr>`;
           })}
       </tbody>
     </table></div>`;

@@ -2,6 +2,7 @@ import type { Source } from '../lib/types.ts';
 
 export type Entry = { title: string; url: string; at: number; source: Source; points: number };
 type Release = { draft: boolean; name: string | null; tag_name: string; html_url: string; published_at: string };
+type Commit = { html_url: string; commit: { message: string; committer: { date: string } } };
 type Hit = { title: string; url?: string; objectID: string; created_at_i: number; points: number };
 
 const decode = (s: string) =>
@@ -10,7 +11,8 @@ const decode = (s: string) =>
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&#(x?)([0-9a-f]+);/gi, (_, hex, code) => String.fromCodePoint(Number.parseInt(code, hex ? 16 : 10)))
     .replace(/&amp;/g, '&');
 
 const text = (s: string) =>
@@ -22,7 +24,7 @@ const text = (s: string) =>
 export const canonical = (address: string) => {
   if (!URL.canParse(address)) return address;
   const url = new URL(address);
-  if (!url.hostname.includes('cloudflare')) url.hash = '';
+  if (!/cloudflare|ziglang/.test(url.hostname)) url.hash = '';
   for (const key of [...url.searchParams.keys()]) if (/^(utm_|ref$|source$)/.test(key)) url.searchParams.delete(key);
   return url.href
     .replace(/\/$/, '')
@@ -30,16 +32,16 @@ export const canonical = (address: string) => {
     .replace('//www.', '//');
 };
 
-const fromReleases = (body: string, source: Source): Entry[] =>
-  (JSON.parse(body) as Release[])
-    .filter((r) => !r.draft)
-    .map((r) => ({
-      title: r.name && /\d/.test(r.name) ? r.name : r.tag_name,
-      url: canonical(r.html_url),
-      at: Date.parse(r.published_at),
-      source,
-      points: 0,
-    }));
+const fromGitHub = (body: string, source: Source): Entry[] =>
+  (JSON.parse(body) as (Release | Commit)[]).flatMap((x) => {
+    if ('commit' in x) {
+      const [title] = x.commit.message.split('\n');
+      return [{ title, url: canonical(x.html_url), at: Date.parse(x.commit.committer.date), source, points: 0 }];
+    }
+    if (x.draft) return [];
+    const title = x.name && /\d/.test(x.name) ? x.name : x.tag_name;
+    return [{ title, url: canonical(x.html_url), at: Date.parse(x.published_at), source, points: 0 }];
+  });
 
 const fromHackerNews = (body: string, source: Source): Entry[] =>
   (JSON.parse(body) as { hits: Hit[] }).hits.map((h) => ({
@@ -61,12 +63,12 @@ const fromXml = (body: string, source: Source): Entry[] =>
       url: canonical(decode(link)),
       at: Date.parse(text(tag('pubDate') || tag('published') || tag('updated') || tag('dc:date'))),
       source,
-      points: Number(description.match(/Points: (\d+)/)?.[1] || 0),
+      points: Number(tag('hatena:bookmarkcount') || description.match(/Points: (\d+)/)?.[1] || 0),
     };
   });
 
 export const parseFeed = (body: string, source: Source) => {
-  const parser = { '[': fromReleases, '{': fromHackerNews }[body[0]] || fromXml;
+  const parser = { '[': fromGitHub, '{': fromHackerNews }[body[0]] || fromXml;
   return parser(body, source).filter((e) => e.title && e.url);
 };
 

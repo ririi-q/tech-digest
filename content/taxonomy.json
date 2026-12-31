@@ -1,507 +1,638 @@
 {
- "categories": [
-  {
-   "id": "ai",
-   "name": "AI",
-   "in": "モデル、エージェント、AI の開発ツール、研究",
-   "out": "順位表の更新だけの話題",
-   "ask": [
-    "AI のモデルとコーディングエージェントの重要な発表"
-   ],
-   "color": "#6d6bd6",
-   "icon": "spark"
+  "categories": [
+    {
+      "id": "ai",
+      "name": "AI",
+      "in": "モデル、エージェント、AI の開発ツール、研究",
+      "out": "順位表の更新だけの話題",
+      "ask": [
+        "AI のモデルとコーディングエージェントの重要な発表",
+        "コーディングエージェントのスキル、ハーネス、作業の進め方の新しい動き"
+      ],
+      "color": "#6d6bd6",
+      "icon": "spark"
+    },
+    {
+      "id": "dev",
+      "name": "開発",
+      "in": "言語、フレームワーク、ブラウザー、開発ツール",
+      "out": "入門記事、小さな修正版だけの公開",
+      "ask": [
+        "プログラミング言語・フレームワーク・ブラウザーの重要な変更"
+      ],
+      "color": "#2f7dd1",
+      "icon": "code"
+    },
+    {
+      "id": "design",
+      "name": "UI・デザイン",
+      "in": "画面の設計、CSS、アクセシビリティ、デザインツール",
+      "out": "作品の紹介だけの記事",
+      "ask": [
+        "UI・UX、CSS、デザインツールの重要な変更と調査"
+      ],
+      "color": "#d0568f",
+      "icon": "pen"
+    },
+    {
+      "id": "security",
+      "name": "セキュリティ",
+      "in": "脆弱性、侵害、情報の流出、暗号",
+      "out": "製品の宣伝",
+      "ask": [
+        "広く影響する脆弱性・侵害・暗号の動き"
+      ],
+      "color": "#c2413b",
+      "icon": "shield"
+    },
+    {
+      "id": "infra",
+      "name": "クラウド・DB",
+      "in": "クラウド、データベース、配信、通信",
+      "out": "リージョンの追加、値引きの告知",
+      "ask": [
+        "クラウドとデータベースの新機能と大きな障害"
+      ],
+      "color": "#2b8fa8",
+      "icon": "cloud"
+    },
+    {
+      "id": "os",
+      "name": "OS・ハードウェア",
+      "in": "OS、カーネル、半導体、端末",
+      "out": "端末の値引き、噂だけの話題",
+      "ask": [
+        "OS・半導体・端末の重要な発表"
+      ],
+      "color": "#4f7f5f",
+      "icon": "chip"
+    },
+    {
+      "id": "biz",
+      "name": "業界・社会",
+      "in": "企業の動き、規制、訴訟、技術が社会に与える影響",
+      "out": "株価だけの話題、資金調達だけの発表",
+      "ask": [
+        "技術企業の大きな動きと、技術に関わる規制・判決"
+      ],
+      "color": "#50708f",
+      "icon": "building"
+    }
+  ],
+  "kinds": {
+    "security": "脆弱性",
+    "eol": "終了・移行",
+    "major": "大きな版",
+    "release": "公開",
+    "news": "発表",
+    "patch": "修正版",
+    "pre": "試験版"
   },
-  {
-   "id": "dev",
-   "name": "開発",
-   "in": "言語、フレームワーク、ブラウザー、開発ツール",
-   "out": "入門記事、小さな修正版だけの公開",
-   "ask": [
-    "プログラミング言語・フレームワーク・ブラウザーの重要な変更"
-   ],
-   "color": "#2f7dd1",
-   "icon": "code"
-  },
-  {
-   "id": "design",
-   "name": "UI・デザイン",
-   "in": "画面の設計、CSS、アクセシビリティ、デザインツール",
-   "out": "作品の紹介だけの記事",
-   "ask": [
-    "UI・UX、CSS、デザインツールの重要な変更と調査"
-   ],
-   "color": "#d0568f",
-   "icon": "pen"
-  },
-  {
-   "id": "security",
-   "name": "セキュリティ",
-   "in": "脆弱性、侵害、情報の流出、暗号",
-   "out": "製品の宣伝",
-   "ask": [
-    "広く影響する脆弱性・侵害・暗号の動き"
-   ],
-   "color": "#c2413b",
-   "icon": "shield"
-  },
-  {
-   "id": "infra",
-   "name": "クラウド・DB",
-   "in": "クラウド、データベース、配信、通信",
-   "out": "リージョンの追加、値引きの告知",
-   "ask": [
-    "クラウドとデータベースの新機能と大きな障害"
-   ],
-   "color": "#2b8fa8",
-   "icon": "cloud"
-  },
-  {
-   "id": "os",
-   "name": "OS・ハードウェア",
-   "in": "OS、カーネル、半導体、端末",
-   "out": "端末の値引き、噂だけの話題",
-   "ask": [
-    "OS・半導体・端末の重要な発表"
-   ],
-   "color": "#4f7f5f",
-   "icon": "chip"
-  },
-  {
-   "id": "biz",
-   "name": "業界・社会",
-   "in": "企業の動き、規制、訴訟、技術が社会に与える影響",
-   "out": "株価だけの話題、資金調達だけの発表",
-   "ask": [
-    "技術企業の大きな動きと、技術に関わる規制・判決"
-   ],
-   "color": "#50708f",
-   "icon": "building"
-  }
- ],
- "kinds": {
-  "security": "脆弱性",
-  "eol": "終了・移行",
-  "major": "大きな版",
-  "release": "公開",
-  "news": "発表",
-  "patch": "修正版",
-  "pre": "試験版"
- },
- "topics": [
-  {
-   "id": "claude",
-   "name": "Claude",
-   "cat": "ai",
-   "depth": "watch",
-   "alias": [
-    "Claude",
-    "Anthropic"
-   ],
-   "color": "#d97757",
-   "icon": "claude",
-   "own": true
-  },
-  {
-   "id": "mcp",
-   "name": "MCP",
-   "cat": "ai",
-   "depth": "watch",
-   "alias": [
-    "MCP",
-    "Model Context Protocol"
-   ],
-   "color": "#6b7280",
-   "icon": "modelcontextprotocol",
-   "ink": true
-  },
-  {
-   "id": "gemini",
-   "name": "Gemini",
-   "cat": "ai",
-   "depth": "watch",
-   "alias": [
-    "Gemini",
-    "DeepMind"
-   ],
-   "color": "#7b74d8",
-   "icon": "googlegemini"
-  },
-  {
-   "id": "github",
-   "name": "GitHub",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "GitHub"
-   ],
-   "color": "#59636e",
-   "icon": "github",
-   "ink": true
-  },
-  {
-   "id": "typescript",
-   "name": "TypeScript",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "TypeScript"
-   ],
-   "color": "#3178c6",
-   "icon": "typescript"
-  },
-  {
-   "id": "rust",
-   "name": "Rust",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Rust",
-    "rustc",
-    "Cargo"
-   ],
-   "color": "#c2562b",
-   "icon": "rust"
-  },
-  {
-   "id": "nodejs",
-   "name": "Node.js",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Node.js",
-    "Nodejs"
-   ],
-   "color": "#5fa04e",
-   "icon": "nodedotjs",
-   "eol": "nodejs"
-  },
-  {
-   "id": "bun",
-   "name": "Bun",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Bun"
-   ],
-   "color": "#dd7fa3",
-   "icon": "bun",
-   "ink": true,
-   "eol": "bun"
-  },
-  {
-   "id": "nextjs",
-   "name": "Next.js",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Next.js"
-   ],
-   "color": "#4b5563",
-   "icon": "nextdotjs",
-   "ink": true,
-   "eol": "nextjs"
-  },
-  {
-   "id": "react",
-   "name": "React",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "React"
-   ],
-   "color": "#149eca",
-   "icon": "react",
-   "eol": "react"
-  },
-  {
-   "id": "hono",
-   "name": "Hono",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Hono"
-   ],
-   "color": "#e36002",
-   "icon": "hono"
-  },
-  {
-   "id": "vite",
-   "name": "Vite",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Vite"
-   ],
-   "color": "#646cff",
-   "icon": "vite"
-  },
-  {
-   "id": "npm",
-   "name": "npm",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "npm"
-   ],
-   "color": "#cb3837",
-   "icon": "npm"
-  },
-  {
-   "id": "deno",
-   "name": "Deno",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Deno"
-   ],
-   "color": "#3f9e6e",
-   "icon": "deno",
-   "ink": true,
-   "eol": "deno"
-  },
-  {
-   "id": "cloudflare",
-   "name": "Cloudflare",
-   "cat": "infra",
-   "depth": "watch",
-   "alias": [
-    "Cloudflare",
-    "Workers",
-    "Durable Objects"
-   ],
-   "color": "#f38020",
-   "icon": "cloudflare"
-  },
-  {
-   "id": "aws",
-   "name": "AWS",
-   "cat": "infra",
-   "depth": "watch",
-   "alias": [
-    "AWS",
-    "Lambda",
-    "Aurora",
-    "Amazon"
-   ],
-   "color": "#e88b00",
-   "letter": "aws"
-  },
-  {
-   "id": "postgresql",
-   "name": "PostgreSQL",
-   "cat": "infra",
-   "depth": "watch",
-   "alias": [
-    "PostgreSQL",
-    "Postgres"
-   ],
-   "color": "#4169e1",
-   "icon": "postgresql",
-   "eol": "postgresql"
-  },
-  {
-   "id": "duckdb",
-   "name": "DuckDB",
-   "cat": "infra",
-   "depth": "watch",
-   "alias": [
-    "DuckDB"
-   ],
-   "color": "#d6b400",
-   "icon": "duckdb",
-   "ink": true
-  },
-  {
-   "id": "llm",
-   "name": "LLM の研究",
-   "cat": "ai",
-   "depth": "watch",
-   "alias": [
-    "LLM",
-    "attention",
-    "transformer"
-   ],
-   "color": "#5b7c99",
-   "icon": "layers"
-  },
-  {
-   "id": "linux",
-   "name": "Linux",
-   "cat": "os",
-   "depth": "watch",
-   "alias": [
-    "Linux",
-    "kernel",
-    "glibc"
-   ],
-   "color": "#d9a406",
-   "icon": "linux",
-   "ink": true,
-   "eol": "linux"
-  },
-  {
-   "id": "openai",
-   "name": "OpenAI",
-   "cat": "ai",
-   "depth": "watch",
-   "alias": [
-    "OpenAI",
-    "Codex",
-    "GPT",
-    "ChatGPT"
-   ],
-   "color": "#4b5563",
-   "icon": "openai",
-   "ink": true
-  },
-  {
-   "id": "go",
-   "name": "Go",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Golang",
-    "Go 1."
-   ],
-   "color": "#0099b8",
-   "letter": "Go"
-  },
-  {
-   "id": "python",
-   "name": "Python",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Python",
-    "CPython"
-   ],
-   "color": "#3776ab",
-   "letter": "Py"
-  },
-  {
-   "id": "kubernetes",
-   "name": "Kubernetes",
-   "cat": "infra",
-   "depth": "watch",
-   "alias": [
-    "Kubernetes"
-   ],
-   "color": "#326ce5",
-   "letter": "K"
-  },
-  {
-   "id": "browser",
-   "name": "ブラウザー",
-   "cat": "dev",
-   "depth": "watch",
-   "alias": [
-    "Chrome",
-    "Firefox",
-    "Safari",
-    "Ladybird",
-    "WebKit",
-    "ブラウザー",
-    "ブラウザ"
-   ],
-   "color": "#2f8fb3",
-   "icon": "browser"
-  },
-  {
-   "id": "crypto",
-   "name": "暗号",
-   "cat": "security",
-   "depth": "watch",
-   "alias": [
-    "ECC",
-    "RSA",
-    "post-quantum",
-    "Post-quantum",
-    "Cryptograph",
-    "cryptograph",
-    "暗号"
-   ],
-   "color": "#7a5cc0",
-   "icon": "lock"
-  },
-  {
-   "id": "vulnerability",
-   "name": "脆弱性",
-   "cat": "security",
-   "depth": "watch",
-   "alias": [
-    "CVE",
-    "vulnerability",
-    "flaw",
-    "脆弱性"
-   ],
-   "color": "#c2413b",
-   "icon": "shield"
-  },
-  {
-   "id": "incident",
-   "name": "侵害・流出",
-   "cat": "security",
-   "depth": "watch",
-   "alias": [
-    "breach",
-    "Breach",
-    "ransomware",
-    "stolen",
-    "leak",
-    "流出",
-    "不正アクセス"
-   ],
-   "color": "#a8503f",
-   "icon": "alert"
-  },
-  {
-   "id": "hardware",
-   "name": "ハードウェア",
-   "cat": "os",
-   "depth": "watch",
-   "alias": [
-    "NVIDIA",
-    "Nvidia",
-    "Intel",
-    "AMD",
-    "GPU",
-    "chip",
-    "半導体"
-   ],
-   "color": "#4f7f5f",
-   "icon": "chip"
-  },
-  {
-   "id": "regulation",
-   "name": "規制・司法",
-   "cat": "biz",
-   "depth": "watch",
-   "alias": [
-    "lawsuit",
-    "court",
-    "ban",
-    "regulat",
-    "FTC",
-    "規制",
-    "訴訟"
-   ],
-   "color": "#7d6b45",
-   "icon": "scale"
-  },
-  {
-   "id": "company",
-   "name": "企業の動き",
-   "cat": "biz",
-   "depth": "watch",
-   "alias": [
-    "acquire",
-    "acquisition",
-    "layoff",
-    "IPO",
-    "買収"
-   ],
-   "color": "#50708f",
-   "icon": "building"
-  }
- ]
+  "topics": [
+    {
+      "id": "harness",
+      "name": "スキル・ハーネス",
+      "cat": "ai",
+      "depth": "watch",
+      "alias": [
+        "Superpowers",
+        "superpowers",
+        "pstack",
+        "agent skill",
+        "Agent Skill",
+        "Agent skill",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "SKILL.md",
+        "skills.sh",
+        "harness",
+        "Harness",
+        "subagent",
+        "coding agent",
+        "Coding agent"
+      ],
+      "color": "#3f8a7a",
+      "icon": "harness"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "cat": "ai",
+      "depth": "watch",
+      "alias": [
+        "Claude",
+        "Anthropic"
+      ],
+      "color": "#d97757",
+      "icon": "claude",
+      "own": true
+    },
+    {
+      "id": "mcp",
+      "name": "MCP",
+      "cat": "ai",
+      "depth": "watch",
+      "alias": [
+        "MCP",
+        "Model Context Protocol"
+      ],
+      "color": "#6b7280",
+      "icon": "modelcontextprotocol",
+      "ink": true
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "cat": "ai",
+      "depth": "watch",
+      "alias": [
+        "Gemini",
+        "DeepMind"
+      ],
+      "color": "#7b74d8",
+      "icon": "googlegemini"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "GitHub"
+      ],
+      "color": "#59636e",
+      "icon": "github",
+      "ink": true
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "TypeScript"
+      ],
+      "color": "#3178c6",
+      "icon": "typescript"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Rust",
+        "rustc",
+        "Cargo"
+      ],
+      "color": "#c2562b",
+      "icon": "rust"
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Node.js",
+        "Nodejs"
+      ],
+      "color": "#5fa04e",
+      "icon": "nodedotjs",
+      "eol": "nodejs"
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Bun"
+      ],
+      "color": "#dd7fa3",
+      "icon": "bun",
+      "ink": true,
+      "eol": "bun"
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Next.js"
+      ],
+      "color": "#4b5563",
+      "icon": "nextdotjs",
+      "ink": true,
+      "eol": "nextjs"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "React"
+      ],
+      "color": "#149eca",
+      "icon": "react",
+      "eol": "react"
+    },
+    {
+      "id": "solid",
+      "name": "Solid",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "SolidJS",
+        "Solid 2",
+        "solid-js"
+      ],
+      "color": "#2c4f7c",
+      "letter": "So"
+    },
+    {
+      "id": "vue",
+      "name": "Vue・Nuxt",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Vue",
+        "Nuxt"
+      ],
+      "color": "#3b9c74",
+      "letter": "V"
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Svelte",
+        "SvelteKit"
+      ],
+      "color": "#e0482a",
+      "letter": "Sv"
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Astro"
+      ],
+      "color": "#a2509b",
+      "letter": "As"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Ruby",
+        "Rails"
+      ],
+      "color": "#c0392b",
+      "letter": "Rb"
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Zig"
+      ],
+      "color": "#c98412",
+      "letter": "Z"
+    },
+    {
+      "id": "blood",
+      "name": "Blood",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Blood"
+      ],
+      "color": "#9c2a3c",
+      "letter": "Bl"
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Swift",
+        "SwiftUI"
+      ],
+      "color": "#e2593a",
+      "letter": "Sw"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Kotlin"
+      ],
+      "color": "#7f52ff",
+      "letter": "Kt"
+    },
+    {
+      "id": "hono",
+      "name": "Hono",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Hono"
+      ],
+      "color": "#e36002",
+      "icon": "hono"
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Vite"
+      ],
+      "color": "#646cff",
+      "icon": "vite"
+    },
+    {
+      "id": "npm",
+      "name": "npm",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "npm"
+      ],
+      "color": "#cb3837",
+      "icon": "npm"
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Deno"
+      ],
+      "color": "#3f9e6e",
+      "icon": "deno",
+      "ink": true,
+      "eol": "deno"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "cat": "infra",
+      "depth": "watch",
+      "alias": [
+        "Cloudflare",
+        "Workers",
+        "Durable Objects"
+      ],
+      "color": "#f38020",
+      "icon": "cloudflare"
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "cat": "infra",
+      "depth": "watch",
+      "alias": [
+        "AWS",
+        "Lambda",
+        "Aurora",
+        "Amazon"
+      ],
+      "color": "#e88b00",
+      "letter": "aws"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "cat": "infra",
+      "depth": "watch",
+      "alias": [
+        "PostgreSQL",
+        "Postgres"
+      ],
+      "color": "#4169e1",
+      "icon": "postgresql",
+      "eol": "postgresql"
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "cat": "infra",
+      "depth": "watch",
+      "alias": [
+        "DuckDB"
+      ],
+      "color": "#d6b400",
+      "icon": "duckdb",
+      "ink": true
+    },
+    {
+      "id": "llm",
+      "name": "LLM の研究",
+      "cat": "ai",
+      "depth": "watch",
+      "alias": [
+        "LLM",
+        "attention",
+        "transformer"
+      ],
+      "color": "#5b7c99",
+      "icon": "layers"
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "cat": "os",
+      "depth": "watch",
+      "alias": [
+        "Linux",
+        "kernel",
+        "glibc"
+      ],
+      "color": "#d9a406",
+      "icon": "linux",
+      "ink": true,
+      "eol": "linux"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "cat": "ai",
+      "depth": "watch",
+      "alias": [
+        "OpenAI",
+        "Codex",
+        "GPT",
+        "ChatGPT"
+      ],
+      "color": "#4b5563",
+      "icon": "openai",
+      "ink": true
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Golang",
+        "Go 1."
+      ],
+      "color": "#0099b8",
+      "letter": "Go"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Python",
+        "CPython"
+      ],
+      "color": "#3776ab",
+      "letter": "Py"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "cat": "infra",
+      "depth": "watch",
+      "alias": [
+        "Kubernetes"
+      ],
+      "color": "#326ce5",
+      "letter": "K"
+    },
+    {
+      "id": "browser",
+      "name": "ブラウザー",
+      "cat": "dev",
+      "depth": "watch",
+      "alias": [
+        "Chrome",
+        "Firefox",
+        "Safari",
+        "Ladybird",
+        "WebKit",
+        "ブラウザー",
+        "ブラウザ"
+      ],
+      "color": "#2f8fb3",
+      "icon": "browser"
+    },
+    {
+      "id": "crypto",
+      "name": "暗号",
+      "cat": "security",
+      "depth": "watch",
+      "alias": [
+        "ECC",
+        "RSA",
+        "post-quantum",
+        "Post-quantum",
+        "Cryptograph",
+        "cryptograph",
+        "暗号"
+      ],
+      "color": "#7a5cc0",
+      "icon": "lock"
+    },
+    {
+      "id": "vulnerability",
+      "name": "脆弱性",
+      "cat": "security",
+      "depth": "watch",
+      "alias": [
+        "CVE",
+        "vulnerability",
+        "flaw",
+        "脆弱性"
+      ],
+      "color": "#c2413b",
+      "icon": "shield"
+    },
+    {
+      "id": "incident",
+      "name": "侵害・流出",
+      "cat": "security",
+      "depth": "watch",
+      "alias": [
+        "breach",
+        "Breach",
+        "ransomware",
+        "stolen",
+        "leak",
+        "流出",
+        "不正アクセス"
+      ],
+      "color": "#a8503f",
+      "icon": "alert"
+    },
+    {
+      "id": "hardware",
+      "name": "ハードウェア",
+      "cat": "os",
+      "depth": "watch",
+      "alias": [
+        "NVIDIA",
+        "Nvidia",
+        "Intel",
+        "AMD",
+        "GPU",
+        "chip",
+        "半導体"
+      ],
+      "color": "#4f7f5f",
+      "icon": "chip"
+    },
+    {
+      "id": "regulation",
+      "name": "規制・司法",
+      "cat": "biz",
+      "depth": "watch",
+      "alias": [
+        "lawsuit",
+        "court",
+        "ban",
+        "regulat",
+        "FTC",
+        "規制",
+        "訴訟"
+      ],
+      "color": "#7d6b45",
+      "icon": "scale"
+    },
+    {
+      "id": "company",
+      "name": "企業の動き",
+      "cat": "biz",
+      "depth": "watch",
+      "alias": [
+        "acquire",
+        "acquisition",
+        "layoff",
+        "IPO",
+        "買収"
+      ],
+      "color": "#50708f",
+      "icon": "building"
+    }
+  ]
 }

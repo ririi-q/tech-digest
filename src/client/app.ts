@@ -89,6 +89,10 @@ for (const day of document.querySelectorAll<HTMLElement>('[data-day]')) {
   if ((day.dataset.day || '') > last) day.insertAdjacentHTML('beforeend', '<span class="new">新着</span>');
 }
 
+document.querySelector('.views')?.addEventListener('change', (e) => {
+  localStorage['dram-view'] = (e.target as HTMLInputElement).value;
+});
+
 for (const code of document.querySelectorAll<HTMLElement>('.code')) {
   const button = create('button', '', 'コピー');
   button.addEventListener('click', async () => {
@@ -107,3 +111,4 @@ if (!HTMLScriptElement.supports?.('speculationrules')) {
     document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: link.href }));
   });
 }
+document.querySelector('.side [aria-current]')?.scrollIntoView({ block: 'nearest' });

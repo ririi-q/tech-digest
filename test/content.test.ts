@@ -23,6 +23,13 @@ test('対応の行から「要対応」を付け、その日の先頭に並べ�
   assert.match(fs.readFileSync(`${out}/t/action/index.html`, 'utf8'), /急ぎ/);
 });
 
+test('外部のリンクを新しいタブで開く', () => {
+  const { out } = buildWith(post({ body: `本文 [外部](https://example.com/b) と [内部](/t/ai/)。\n\n${SOURCE}` }));
+  const links = fs.readFileSync(`${out}/2027-01-02/a/index.html`, 'utf8').match(/<a [^>]*href="https:[^>]*>/g) || [];
+  assert.ok(links.length > 2);
+  for (const link of links) assert.match(link, /target="_blank"/);
+});
+
 const REJECTED: [name: string, text: string, message: RegExp, file?: string][] = [
   ['出典なし', post({ body: '本文。' }), /出典がない/],
   ['X だけの出典で未確認の行なし', post({ body: '本文。\n\n出典：[投稿](https://x.com/a/status/1)' }), /未確認の行がない/],

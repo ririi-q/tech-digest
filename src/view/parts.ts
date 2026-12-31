@@ -20,7 +20,7 @@ export const action = (i: Item) =>
   i.action && `<dl class="todo"><dt>対象</dt><dd>${inline(i.action.target)}</dd><dt>対応</dt><dd>${inline(i.action.todo)}</dd></dl>`;
 
 const card = (i: Item, lead = false) => html`
-  <article${lead && ' class="lead"'}>
+  <article${lead && ' class="lead"'} style="--c:${i.face.color}">
     ${lead ? artwork(i.face) : icon(i.face)}
     <div>
       <h3><a href="${i.url}">${inline(i.title)}</a></h3>

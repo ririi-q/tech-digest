@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { type Entry, inScope } from '../src/collect/feed.ts';
+import { type Entry, inScope, parseFeed } from '../src/collect/feed.ts';
 import { isAllowed } from '../src/collect/fetch.ts';
 import { kindOf, rank } from '../src/collect/rank.ts';
 import { suggestDepth } from '../src/collect/review.ts';
@@ -45,8 +45,30 @@ test('同じ版の話題を 1 件に統合し、収集元の数を点数に加�
   assert.ok(first.why.includes('+2 ほか 1 件の収集元'));
 });
 
+test('別のリポジトリの同じ版を統合しない', () => {
+  const release = (repo: string) => entry('v1.12.0', `https://github.com/${repo}/releases/tag/v1.12.0`, { id: repo });
+  assert.equal(rank([release('a/a'), release('b/b')], new Set(), taxonomy).length, 2);
+});
+
+test('GitHub の変更履歴から題名と日付を取得する', () => {
+  const body = JSON.stringify([
+    { html_url: 'https://github.com/a/a/commit/1', commit: { message: 'feat: x\n\n詳細', committer: { date: '2026-12-30T00:00:00Z' } } },
+  ]);
+  const [first] = parseFeed(body, entry('').source);
+  assert.equal(first.title, 'feat: x');
+  assert.equal(first.at, Date.UTC(2026, 11, 30));
+});
+
+test('はてなブックマークの題名と件数を取得する', () => {
+  const body =
+    '<item rdf:about="a"><title>&#x30D6;&#12525;&#x30B0;</title><link>https://example.com/a</link><dc:date>2026-12-30T00:00:00Z</dc:date><hatena:bookmarkcount>210</hatena:bookmarkcount></item>';
+  const [first] = parseFeed(body, entry('').source);
+  assert.equal(first.title, 'ブログ');
+  assert.equal(first.points, 210);
+});
+
 test('特集と宣伝の記事を候補から外す', () => {
-  for (const title of ['The worst Vite breaches of 2026', 'Webinar: Vite 9.0'])
+  for (const title of ['The worst Vite breaches of 2026', 'Webinar: Vite 9.0', 'Vite 9.0 の勉強会の参加レポート'])
     assert.equal(rank([entry(title)], new Set(), taxonomy)[0].drop, '特集・宣伝の記事');
 });
 
