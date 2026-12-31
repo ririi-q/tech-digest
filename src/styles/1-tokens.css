@@ -1,39 +1,41 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f4f5f7, #0c0e12);
-  --paper: light-dark(#fff, #16191f);
-  --raised: light-dark(#fff, #262b34);
+  --bg: light-dark(#e4e9f2, #090b10);
+  --paper: light-dark(#fff, #1b1e25);
+  --window: light-dark(rgb(250 251 253 / 0.8), rgb(23 26 33 / 0.8));
+  --group: light-dark(rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.055));
+  --raised: light-dark(#fff, #565c69);
   --ink: light-dark(#15181d, #eceef2);
   --ink2: light-dark(#575e6a, #a5abb6);
   --line: light-dark(rgb(15 23 42 / 0.09), rgb(255 255 255 / 0.1));
   --fill: light-dark(rgb(15 23 42 / 0.045), rgb(255 255 255 / 0.06));
   --hot: light-dark(#a8322b, #ffb3ad);
   --hot-fill: light-dark(#fdeceb, #43201f);
-  --glass: light-dark(rgb(250 251 253 / 0.8), rgb(30 34 41 / 0.8));
-  --hover: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.045));
+  --glass: light-dark(rgb(250 251 254 / 0.62), rgb(36 40 50 / 0.6));
+  --bar: light-dark(rgb(249 250 253 / 0.86), rgb(26 29 37 / 0.86));
+  --select: light-dark(#0b62d6, #1d63c9);
+  --on-select: #fff;
   --focus: light-dark(#1f59cf, #6ea8ff);
   --on-art: #fff;
-  --c: #5b7c99;
+  --c: #3f7fd6;
   --shadow:
-    0 0 0 1px light-dark(rgb(15 23 42 / 0.07), rgb(255 255 255 / 0.08)), 0 1px 2px rgb(15 23 42 / 0.04),
-    0 14px 32px -16px light-dark(rgb(15 23 42 / 0.16), rgb(0 0 0 / 0.7));
-  --edge: 0 0 0 1px var(--line), 0 1px 2px rgb(15 23 42 / 0.06);
+    inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.09)), 0 0 0 0.5px light-dark(rgb(15 23 42 / 0.16), rgb(0 0 0 / 0.8)),
+    0 18px 50px -18px light-dark(rgb(15 23 42 / 0.3), rgb(0 0 0 / 0.8));
+  --edge: 0 0 0 0.5px light-dark(rgb(15 23 42 / 0.1), rgb(255 255 255 / 0.1)), 0 1px 3px rgb(15 23 42 / 0.07);
   --text-xs: 12px;
   --text-s: 13px;
   --text-m: 14.5px;
   --text-l: 16px;
-  --text-xl: 20px;
+  --text-xl: 19px;
   --text-2xl: clamp(26px, 2.6vw, 33px);
-  --text-3xl: 32px;
   --radius-s: 8px;
   --radius-m: 12px;
-  --radius-l: 22px;
+  --radius-l: 20px;
   --radius-full: 99px;
-  --side: 248px;
+  --side: 236px;
   --gap: 10px;
 }
 body,
 [style*="--c"] {
   --accent: light-dark(oklch(from var(--c) min(l, 0.5) c h), oklch(from var(--c) max(l, 0.75) c h));
-  --tile: light-dark(oklch(from var(--c) 0.93 calc(c * 0.3) h), oklch(from var(--c) 0.31 calc(c * 0.5) h));
 }

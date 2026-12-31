@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { PATHS } from '../config.ts';
 import type { Site } from '../lib/types.ts';
-import { icon } from '../view/parts.ts';
+import { ALL, icon, REPOS } from '../view/parts.ts';
 
 export type File = [path: string, body: string | Buffer];
 
@@ -34,7 +34,7 @@ export const script = () => {
 export const staticFiles = () => fs.readdirSync(PATHS.assets).map((f): File => [f, fs.readFileSync(PATHS.assets + f)]);
 
 export const icons = ({ tags }: Site) =>
-  [...new Set(tags.flatMap((t) => t.icon ?? []))].map((name): File => {
+  [...new Set([ALL, REPOS, ...tags].flatMap((t) => t.icon ?? []))].map((name): File => {
     const path = fs.readFileSync(`${PATHS.icons}${name}.svg`, 'utf8').match(/<path.*\/>/s)?.[0];
     return [`i/${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g id="i">${path}</g></svg>`];
   });

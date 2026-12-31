@@ -1,23 +1,12 @@
 .views {
-  position: relative;
-  z-index: 1;
   display: flex;
+  flex: none;
   gap: 2px;
-  width: fit-content;
   margin: 0 0 0 auto;
   padding: 3px;
   border: 0;
   border-radius: var(--radius-full);
   background: var(--fill);
-}
-h1:not(.hide) + .views {
-  margin-top: -40px;
-}
-.hide + .views ~ section:first-of-type {
-  margin-top: -28px;
-}
-.views ~ section:first-of-type {
-  margin-top: 28px;
 }
 .views label {
   position: relative;
@@ -44,47 +33,25 @@ h1:not(.hide) + .views {
   opacity: 0;
   cursor: pointer;
 }
-.col:has([value="grid"]:checked) {
+main:has([value="grid"]:checked) {
   section {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(210px, 44%), 1fr));
-    gap: 14px;
+    gap: 12px;
   }
   h2 {
     grid-column: 1 / -1;
+    padding-bottom: 0;
   }
   article {
     display: block;
-    overflow: hidden;
-    padding: 0 0 14px;
-    border: 0;
+    margin: 0;
+    padding: 16px;
     border-radius: var(--radius-m);
-    background: var(--fill);
   }
-  :is(.ic, .art) {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 92px;
-    aspect-ratio: auto;
-    border-radius: 0;
-    background: var(--tile);
-    box-shadow: none;
-    color: var(--accent);
-  }
-  :is(.ic, .art) :is(svg, b) {
-    position: static;
-    width: auto;
-    height: 38px;
-    translate: none;
-    filter: none;
-    fill: currentColor;
-    color: inherit;
-    font-size: var(--text-3xl);
-    line-height: 38px;
-  }
-  article > div {
-    padding: 12px 14px 0;
+  .ic {
+    --s: 44px;
+    margin-bottom: 12px;
   }
   h3 {
     font-size: var(--text-m);
@@ -98,7 +65,7 @@ h1:not(.hide) + .views {
     margin-left: 0;
   }
 }
-.col:has([value="time"]:checked) {
+main:has([value="time"]:checked) {
   section {
     display: grid;
     grid-template-columns: 7.6em minmax(0, 1fr);
@@ -107,12 +74,9 @@ h1:not(.hide) + .views {
   section + section {
     margin-top: 0;
   }
-  .hide + .views ~ section:first-of-type {
-    margin-top: 12px;
-  }
   h2 {
     grid-row: 1 / span 99;
-    padding-top: 9px;
+    padding: 9px 0 0;
   }
   .new {
     display: table;
@@ -121,9 +85,12 @@ h1:not(.hide) + .views {
   article {
     grid-column: 2;
     display: block;
+    margin: 0;
     padding: 8px 0 8px 26px;
-    border: 0;
     border-left: 2px solid var(--line);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
   article::before {
     content: "";
@@ -134,14 +101,14 @@ h1:not(.hide) + .views {
     height: 10px;
     border-radius: var(--radius-full);
     background: var(--accent);
-    box-shadow: 0 0 0 3px var(--paper);
+    outline: 3px solid var(--paper);
   }
   h3 {
     font-size: var(--text-m);
     font-weight: 600;
     line-height: 1.65;
   }
-  :is(.ic, .art, .sum, .todo, .n),
+  :is(.ic, .sum, .todo, .n),
   .tags a:not(.hot) {
     display: none;
   }

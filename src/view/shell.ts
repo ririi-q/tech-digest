@@ -2,7 +2,7 @@ import { LIMIT } from '../config.ts';
 import { esc } from '../lib/markdown.ts';
 import type { Site, Tag } from '../lib/types.ts';
 import { html } from './html.ts';
-import { icon } from './parts.ts';
+import { ALL, icon, REPOS } from './parts.ts';
 
 const SEARCH = 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20.500 20.500';
 const BAR = [
@@ -21,12 +21,12 @@ const sideTags = (site: Site) => {
   return { main, small: small.sort((a, b) => recent(b) - recent(a)) };
 };
 
-type Parts = { path: string; main: string; title: string };
+type Parts = { path: string; main: string; title: string; tool?: string };
 
-export const shell = (site: Site, { path, main, title }: Parts) => {
+export const shell = (site: Site, { path, main, title, tool = `<h1>${esc(title)}</h1>` }: Parts) => {
   const { main: mains, small } = sideTags(site);
   const current = (to: string) => to === path && ' aria-current="page"';
-  const link = (t: Tag) => `<a href="/t/${t.id}/"${current(`/t/${t.id}/`) || ''}>${t.main ? '' : icon(t)}${esc(t.name)}</a>`;
+  const link = (t: Tag) => `<a href="/t/${t.id}/"${current(`/t/${t.id}/`) || ''}>${icon(t)}${esc(t.name)}</a>`;
   return html`
     <a class="skip" href="#main">本文へ移動</a>
     <div class="app">
@@ -34,14 +34,18 @@ export const shell = (site: Site, { path, main, title }: Parts) => {
         <a class="name" href="/"><img src="/favicon.svg" width="22" height="22" alt=""><b>${site.info.name}</b></a>
         <button class="find" type="button" aria-keyshortcuts="Meta+K Control+K">${line(SEARCH)}検索<kbd>⌘K</kbd></button>
         <nav class="side" aria-label="一覧">
-          <a href="/"${current('/')}>すべて</a>
-          <a href="/repos/"${current('/repos/')}>リポジトリ</a>
+          <a href="/"${current('/')}>${icon(ALL)}すべて</a>
+          <a href="/repos/"${current('/repos/')}>${icon(REPOS)}リポジトリ</a>
+          <p>ジャンル</p>
           ${mains.map(link)}
-          <hr>
+          <p>タグ</p>
           ${small.map(link)}
         </nav>
       </aside>
-      <main id="main" tabindex="-1"><div class="col">${main}</div></main>
+      <main id="main" tabindex="-1">
+        <header class="tool">${tool}</header>
+        <div class="col">${main}</div>
+      </main>
       <footer>
         <a href="/about/">Claude（AI）が執筆</a>
         <a href="${site.info.repository}/issues/new?title=${encodeURIComponent(`誤りの連絡：${title}`)}" target="_blank" rel="noopener">誤りの連絡</a>
@@ -53,6 +57,7 @@ export const shell = (site: Site, { path, main, title }: Parts) => {
       </nav>
     </div>
     <dialog aria-label="検索" closedby="any">
+      ${line(SEARCH)}
       <input type="search" placeholder="記事とタグを検索" aria-label="記事とタグを検索">
       <p role="status"></p>
       <div class="hits"></div>

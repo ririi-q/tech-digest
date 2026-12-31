@@ -3,15 +3,16 @@ import { esc, inline } from '../lib/markdown.ts';
 import type { Item, NotedRepo, Site, Tag } from '../lib/types.ts';
 import { html } from './html.ts';
 
+export const ALL: Tag = { id: 'all', name: 'すべて', icon: 'layers', color: '#2f7dd1' };
+export const REPOS: Tag = { id: 'repos', name: 'リポジトリ', icon: 'github', color: '#3a4048' };
+
 const mark = (t: Tag) => {
   if (t.icon) return `<svg viewBox="0 0 24 24"><use href="/i/${t.icon}.svg#i"/></svg>`;
   const letter = t.letter || '“';
   return `<b${letter.length > 1 ? ' class="w"' : ''}>${esc(letter)}</b>`;
 };
 
-export const icon = (t: Tag) => `<span class="ic${t.ink ? ' k' : ''}" style="--c:${t.color}" aria-hidden="true">${mark(t)}</span>`;
-
-const artwork = (t: Tag) => `<span class="art" style="--c:${t.color}" aria-hidden="true">${mark(t)}</span>`;
+export const icon = (t: Tag) => `<span class="ic" style="--c:${t.color}" aria-hidden="true">${mark(t)}</span>`;
 
 const number = (n: number) => n.toLocaleString('ja-JP');
 
@@ -44,7 +45,7 @@ export const repoList = (list: NotedRepo[]) => html`
 
 const card = (i: Item, lead = false) => html`
   <article${lead && ' class="lead"'} style="--c:${i.face.color}">
-    ${lead ? artwork(i.face) : icon(i.face)}
+    ${icon(i.face)}
     <div>
       <h3><a href="${i.url}">${inline(i.title)}</a></h3>
       ${action(i) || `<p class="sum">${inline(i.summary)}</p>`}

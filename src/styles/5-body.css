@@ -9,6 +9,7 @@
 }
 .body h2 {
   margin-top: 40px;
+  padding: 0;
   color: var(--ink);
   font-size: var(--text-xl);
   font-weight: 700;
@@ -44,8 +45,18 @@
     Consolas,
     monospace;
 }
+.tw,
+.bars {
+  padding: 6px 18px;
+  border-radius: var(--radius-m);
+  background: var(--group);
+  box-shadow: var(--edge);
+}
 .tw {
   overflow-x: auto;
+}
+.tw :is(th, td):last-child {
+  padding-right: 0;
 }
 .code {
   position: relative;
@@ -76,6 +87,7 @@
 .bars {
   display: grid;
   gap: 14px;
+  padding-block: 16px;
   font-size: var(--text-m);
   line-height: 1.5;
 }
@@ -184,5 +196,10 @@
     content: attr(data-l);
     color: var(--ink2);
     font-size: var(--text-s);
+  }
+}
+@media (max-width: 560px) {
+  :is(.tw, .bars) {
+    padding-inline: 14px;
   }
 }

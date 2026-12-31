@@ -137,8 +137,7 @@
         "Model Context Protocol"
       ],
       "color": "#6b7280",
-      "icon": "modelcontextprotocol",
-      "ink": true
+      "icon": "modelcontextprotocol"
     },
     {
       "id": "gemini",
@@ -161,8 +160,7 @@
         "GitHub"
       ],
       "color": "#59636e",
-      "icon": "github",
-      "ink": true
+      "icon": "github"
     },
     {
       "id": "typescript",
@@ -211,7 +209,6 @@
       ],
       "color": "#dd7fa3",
       "icon": "bun",
-      "ink": true,
       "eol": "bun"
     },
     {
@@ -224,7 +221,6 @@
       ],
       "color": "#4b5563",
       "icon": "nextdotjs",
-      "ink": true,
       "eol": "nextjs"
     },
     {
@@ -387,7 +383,6 @@
       ],
       "color": "#3f9e6e",
       "icon": "deno",
-      "ink": true,
       "eol": "deno"
     },
     {
@@ -439,8 +434,7 @@
         "DuckDB"
       ],
       "color": "#d6b400",
-      "icon": "duckdb",
-      "ink": true
+      "icon": "duckdb"
     },
     {
       "id": "llm",
@@ -467,7 +461,6 @@
       ],
       "color": "#d9a406",
       "icon": "linux",
-      "ink": true,
       "eol": "linux"
     },
     {
@@ -482,8 +475,7 @@
         "ChatGPT"
       ],
       "color": "#4b5563",
-      "icon": "openai",
-      "ink": true
+      "icon": "openai"
     },
     {
       "id": "go",

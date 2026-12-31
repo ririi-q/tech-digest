@@ -9,7 +9,6 @@ export type Topic = {
   color: string;
   icon?: string;
   letter?: string;
-  ink?: boolean;
   eol?: string;
   own?: boolean;
 };
@@ -46,7 +45,7 @@ export type Format = { name: string; sections: Record<string, string> };
 
 export type RawItem = { title: string; tags: string[]; slug: string; body: string[] };
 
-export type Tag = Pick<Topic, 'id' | 'name' | 'letter' | 'ink' | 'own'> & { color: string; icon?: string; main?: boolean };
+export type Tag = Pick<Topic, 'id' | 'name' | 'letter' | 'own'> & { color: string; icon?: string; main?: boolean };
 
 export type Item = {
   url: string;

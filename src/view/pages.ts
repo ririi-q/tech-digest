@@ -41,9 +41,8 @@ const listPages = (site: Site, items: Item[], tag?: Tag): Page[] => {
     const isHome = !tag && n === 1;
     const name = `${tag?.name || 'すべて'}${n > 1 ? ` ${n} ページ` : ''}`;
     const title = isHome ? `${info.name}｜${info.tagline}` : name;
+    const tool = html`<h1>${isHome && `<span class="hide">${info.name}：${info.tagline}。</span>`}${esc(name)}</h1><small>${items.length} 件</small>${views}`;
     const main = html`
-      <h1${isHome && ' class="hide"'}>${isHome ? info.tagline : esc(name)}</h1>
-      ${views}
       ${days(site, items.slice(at * LIMIT.pageItems, n * LIMIT.pageItems), { lead: isHome })}
       ${
         count > 1 &&
@@ -56,21 +55,20 @@ const listPages = (site: Site, items: Item[], tag?: Tag): Page[] => {
       url: urlOf(n),
       title,
       kind: isHome ? 'home' : 'list',
-      color: tag?.color || items[0].face.color,
+      color: tag?.color,
       description: tag ? `${tag.name}の記事 ${items.length} 件` : info.description,
-      html: shell(site, { path: urlOf(1), main, title }),
+      html: shell(site, { path: urlOf(1), main, title, tool }),
     };
   });
 };
 
 const dayPage = (site: Site, date: string, items: Item[]): Page => {
   const title = dayLabel(date, '');
-  const main = `<h1>${title}</h1>${days(site, items)}`;
+  const main = days(site, items);
   return {
     url: `/${date}/`,
     title,
     kind: 'day',
-    color: items[0].face.color,
     description: items.map((i) => plain(i.title)).join('、'),
     html: shell(site, { path: '', main, title }),
   };
@@ -86,11 +84,21 @@ const related = (site: Site, item: Item) => {
 
 const itemPage = (site: Site, item: Item, newer?: Item, older?: Item): Page => {
   const title = plain(item.title);
+  const step = (to: Item | undefined, rel: string, name: string, d: string) => {
+    const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    return to ? `<a rel="${rel}" href="${to.url}" aria-label="${name}">${arrow}</a>` : `<span>${arrow}</span>`;
+  };
+  const tool = html`
+    <nav class="steps" aria-label="前後の記事">
+      ${step(newer, 'prev', '前の記事', 'M14.500 5.500 8 12l6.500 6.500')}
+      ${step(older, 'next', '次の記事', 'M9.500 5.500 16 12l-6.500 6.500')}
+    </nav>
+    <a href="/${item.date}/"><b>${dayLabel(item.date, '')}</b></a>`;
   const near = related(site, item);
   const main = html`
     ${tagLinks(item)}
     <h1>${inline(item.title)}</h1>
-    <p class="meta"><a href="/${item.date}/">${dayLabel(item.date, '')}</a><span>出典：${item.sources}</span>${reactions(item)}</p>
+    <p class="meta"><span>出典：${item.sources}</span>${reactions(item)}</p>
     ${action(item)}
     <div class="body">${item.html}</div>
     ${item.unverified && `<p class="note"><b>未確認</b>${inline(item.unverified)}</p>`}
@@ -102,7 +110,7 @@ const itemPage = (site: Site, item: Item, newer?: Item, older?: Item): Page => {
         ${near.map((i) => `<a href="${i.url}">${icon(i.face)}<span>${inline(i.title)}<small>${dayLabel(i.date, site.latest)}</small></span></a>`)}
       </section>`
     }
-    <nav class="pn" aria-label="前後の記事">
+    <nav class="pn" aria-label="前後の記事の題名">
       ${newer && `<a rel="prev" href="${newer.url}"><small>前</small>${inline(newer.title)}</a>`}
       ${older && `<a rel="next" href="${older.url}"><small>次</small>${inline(older.title)}</a>`}
     </nav>`;
@@ -112,7 +120,7 @@ const itemPage = (site: Site, item: Item, newer?: Item, older?: Item): Page => {
     kind: 'item',
     color: item.face.color,
     description: item.summary,
-    html: shell(site, { path: '', main, title }),
+    html: shell(site, { path: '', main, title, tool }),
   };
 };
 
@@ -122,8 +130,7 @@ const reposPage = (site: Site): Page => {
   const { recent = [], older = [] } = Object.groupBy(list, (r) => (r.created >= week ? 'recent' : 'older'));
   const title = 'リポジトリ';
   const main = html`
-    <h1>${title}</h1>
-    <p class="meta repos-lead">GitHub の星の数。${asOf(date, site.latest)}。説明は開発元の記載の要約で、動作と安全性は未確認</p>
+    <p class="meta">GitHub の星の数。${asOf(date, site.latest)}。説明は開発元の記載の要約で、動作と安全性は未確認</p>
     <section><h2>公開から ${LIMIT.weekDays} 日以内</h2>${repoList(recent.slice(0, LIMIT.repos))}</section>
     <section><h2>公開から ${LIMIT.weekDays + 1}〜${LIMIT.monthDays} 日</h2>${repoList(older.slice(0, LIMIT.repos))}</section>`;
   return {
@@ -139,7 +146,6 @@ const tagsPage = (site: Site): Page => {
   const count = (t: Tag) => site.byTag.get(t.id)?.length || 0;
   const tags = site.tags.toSorted((a, b) => Number(Boolean(b.main)) - Number(Boolean(a.main)) || (a.main ? 0 : count(b) - count(a)));
   const main = html`
-    <h1>タグ</h1>
     <ul class="all">${tags.map((t) => `<li><a href="/t/${t.id}/">${icon(t)}${esc(t.name)}<small>${count(t)}</small></a></li>`)}</ul>`;
   return {
     url: '/t/',
@@ -156,7 +162,6 @@ const ROUTES = { api: '公式の API', feed: '公式のフィード', browser: '
 const aboutPage = (site: Site): Page => {
   const title = 'このサイトについて';
   const main = html`
-    <h1>${title}</h1>
     <dl class="facts">
       <dt>執筆</dt><dd>Claude（AI）</dd>
       <dt>更新</dt><dd>毎朝</dd>
@@ -186,6 +191,6 @@ const aboutPage = (site: Site): Page => {
 
 const notFoundPage = (site: Site): Page => {
   const title = 'ページが見つからない';
-  const main = `<h1>${title}</h1><p><a href="/">最新の記事</a></p>`;
+  const main = `<p><a href="/">最新の記事</a></p>`;
   return { url: '/404.html', title, kind: 'missing', html: shell(site, { path: '', main, title }) };
 };

@@ -9,8 +9,9 @@ html {
 }
 body {
   background:
-    radial-gradient(58vw 52vh at 4% -4%, oklch(from var(--c) 0.74 min(c, 0.14) h / 0.26), transparent 72%),
-    radial-gradient(46vw 46vh at 26% 108%, oklch(from var(--c) 0.74 min(c, 0.12) calc(h + 50) / 0.17), transparent 72%), var(--bg);
+    radial-gradient(60vw 70vh at 0% 0%, oklch(from var(--c) 0.7 clamp(0.09, c, 0.15) h / 0.5), transparent 72%),
+    radial-gradient(60vw 70vh at 100% 8%, oklch(from var(--c) 0.75 0.1 calc(h + 55) / 0.4), transparent 70%),
+    radial-gradient(70vw 70vh at 30% 105%, oklch(from var(--c) 0.72 0.11 calc(h - 55) / 0.42), transparent 72%), var(--bg);
   background-attachment: fixed;
   color: var(--ink);
   font:
