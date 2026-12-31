@@ -25,6 +25,14 @@ export const copyContent = () => {
   return content;
 };
 
+export const article = (lead = '本文。') =>
+  [
+    lead,
+    ...['影響', '対象', '原因', '対処'].map(
+      (name) => `#### ${name}\n\n${'設定を変えずに使える。以前の版との違いは、起動の順序と既定の値。'.repeat(4)}`,
+    ),
+  ].join('\n\n');
+
 export const pagesIn = (out: string) =>
   fs
     .readdirSync(out, { recursive: true, encoding: 'utf8' })

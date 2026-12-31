@@ -13,6 +13,7 @@ export const LIMIT = {
   recentDays: 30,
   recentItems: 300,
   related: 3,
+  bodyCharacters: 450,
   repos: 15,
   weekDays: 7,
   monthDays: 30,

@@ -44,7 +44,9 @@ for (const colorScheme of THEMES) {
       await page.goto(url);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 850 });
-        const excess = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        const excess = await page.evaluate(() =>
+          Math.max(...[...document.querySelectorAll('html, .tw, .flow, .bars')].map((e) => e.scrollWidth - e.clientWidth)),
+        );
         if (excess > 0) wide.push(`${url} ${width}px：${excess}px`);
       }
     }

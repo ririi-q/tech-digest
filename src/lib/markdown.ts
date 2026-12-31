@@ -38,7 +38,8 @@ const bars = (lines: string[]) => {
     if (values.length === 1) return `<div class="one"><b>${inline(name)}</b>${bar(values[0])}</div>`;
     return `<div><b>${inline(name)}</b>${values.map((v, i) => `<p><span>${inline(head[i + 1])}</span>${bar(v)}</p>`).join('')}</div>`;
   });
-  return `<div class="bars">${html.join('')}</div>`;
+  const caption = rows[0].length > 2 ? '' : `<figcaption>${inline(head.at(-1) ?? '')}</figcaption>`;
+  return `<figure class="bars">${caption}${html.join('')}</figure>`;
 };
 
 const flow = (lines: string[]) => {
@@ -52,13 +53,15 @@ const flow = (lines: string[]) => {
   return `<ol class="flow">${rows.join('')}</ol>`;
 };
 
+export const HEADING = '#### ';
+
 const FENCES: Record<string, (lines: string[]) => string> = { bars, flow };
 
 const table = (rows: string[][]) => {
   const [head, , ...body] = rows;
   const th = head.map((x) => `<th scope="col">${inline(x)}</th>`).join('');
   const tr = body.map((r) => `<tr>${r.map((c, i) => `<td data-l="${esc(head[i])}">${inline(c)}</td>`).join('')}</tr>`);
-  return `<div class="tw"><table class="c${head.length}"><thead><tr>${th}</tr></thead><tbody>${tr.join('')}</tbody></table></div>`;
+  return `<div class="tw"><table${head.length > 2 ? ' class="wide"' : ''}><thead><tr>${th}</tr></thead><tbody>${tr.join('')}</tbody></table></div>`;
 };
 
 type Block = { pattern: RegExp; render: (lines: string[]) => string };
@@ -93,7 +96,8 @@ export const blocks = (lines: string[]) => {
       html += group.render(inner);
       rest = rest.slice(inner.length);
     } else {
-      if (line.trim()) html += `<p>${inline(line)}</p>`;
+      if (line.startsWith(HEADING)) html += `<h2>${inline(line.slice(HEADING.length))}</h2>`;
+      else if (line.trim()) html += `<p>${inline(line)}</p>`;
       rest = rest.slice(1);
     }
   }

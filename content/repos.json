@@ -3,61 +3,61 @@
   "repos": [
     {
       "name": "fursonek/smooth",
-      "stars": 13754,
+      "stars": 13765,
       "created": "2026-12-25",
       "language": "Rust"
     },
     {
       "name": "yetone/alma",
-      "stars": 8392,
+      "stars": 8393,
       "created": "2026-12-24",
       "language": "Go"
     },
     {
       "name": "anomalyco/bloodshot",
-      "stars": 8014,
+      "stars": 8022,
       "created": "2026-12-26",
       "language": "C"
     },
     {
       "name": "context-dot-dev/blood-browser",
-      "stars": 5693,
+      "stars": 5699,
       "created": "2026-12-26",
       "language": "JavaScript"
     },
     {
       "name": "zhinea/tinydroid",
-      "stars": 4047,
+      "stars": 4054,
       "created": "2026-12-28",
       "language": "Rust"
     },
     {
       "name": "everettjf/PocketNT",
-      "stars": 3755,
+      "stars": 3765,
       "created": "2026-12-26",
       "language": "C++"
     },
     {
       "name": "DeadInternetStudios/wet-pixels",
-      "stars": 3081,
+      "stars": 3094,
       "created": "2026-12-31",
       "language": "Python"
     },
     {
       "name": "NarYuki/Droidmony",
-      "stars": 2999,
+      "stars": 3002,
       "created": "2026-12-28",
       "language": "Kotlin"
     },
     {
       "name": "constantterm/gln",
-      "stars": 2707,
+      "stars": 2711,
       "created": "2026-12-29",
       "language": "Lean"
     },
     {
       "name": "rysana-os/ftlc",
-      "stars": 2205,
+      "stars": 2208,
       "created": "2026-12-26",
       "language": "C++"
     },
@@ -75,13 +75,13 @@
     },
     {
       "name": "AgentlyLabs/OpenFactory",
-      "stars": 1415,
+      "stars": 1416,
       "created": "2026-12-25",
       "language": "JavaScript"
     },
     {
       "name": "AliSharjeell/BUADive",
-      "stars": 1362,
+      "stars": 1364,
       "created": "2026-12-26",
       "language": "Rust"
     },
@@ -105,13 +105,13 @@
     },
     {
       "name": "EddizEge/nobody",
-      "stars": 1198,
+      "stars": 1200,
       "created": "2026-12-28",
       "language": "TypeScript"
     },
     {
       "name": "WindySha/WinDroid",
-      "stars": 1166,
+      "stars": 1167,
       "created": "2026-12-28",
       "language": "C++"
     },
@@ -128,20 +128,20 @@
       "language": "Rust"
     },
     {
+      "name": "colombo-77/Trapman",
+      "stars": 1071,
+      "created": "2026-12-29",
+      "language": "JavaScript"
+    },
+    {
       "name": "kklemon/gpucc",
       "stars": 1067,
       "created": "2026-12-26",
       "language": "Cuda"
     },
     {
-      "name": "colombo-77/Trapman",
-      "stars": 1066,
-      "created": "2026-12-29",
-      "language": "JavaScript"
-    },
-    {
       "name": "anomalyco/switchblade",
-      "stars": 997,
+      "stars": 1003,
       "created": "2026-12-29",
       "language": "C"
     },
@@ -153,31 +153,31 @@
     },
     {
       "name": "stlin256/paper-broadside",
-      "stars": 878,
+      "stars": 882,
       "created": "2026-12-29",
       "language": "JavaScript"
     },
     {
       "name": "ashhart/HKV",
-      "stars": 857,
+      "stars": 858,
       "created": "2026-12-26",
       "language": "Python"
     },
     {
       "name": "Angelydapeely56/Mystify",
-      "stars": 827,
+      "stars": 828,
       "created": "2026-12-25",
       "language": "Rust"
     },
     {
       "name": "mino-minomushi/NatuPy",
-      "stars": 815,
+      "stars": 816,
       "created": "2026-12-29",
       "language": "Python"
     },
     {
       "name": "xraymemory/shrooms.md",
-      "stars": 807,
+      "stars": 812,
       "created": "2026-12-31",
       "language": ""
     },
@@ -201,21 +201,21 @@
     },
     {
       "name": "SenmuuuuW/dsh-Grind",
-      "stars": 758,
+      "stars": 759,
       "created": "2026-12-25",
       "language": "TypeScript"
+    },
+    {
+      "name": "eymenhuda/elnino-autoloader",
+      "stars": 733,
+      "created": "2026-12-25",
+      "language": "JavaScript"
     },
     {
       "name": "saieno/FF6-HD2D",
       "stars": 733,
       "created": "2026-12-27",
       "language": ""
-    },
-    {
-      "name": "eymenhuda/elnino-autoloader",
-      "stars": 732,
-      "created": "2026-12-25",
-      "language": "JavaScript"
     },
     {
       "name": "samyin999/busy-clawd",
@@ -225,73 +225,73 @@
     },
     {
       "name": "walidboulanouar/freefall",
-      "stars": 48010,
+      "stars": 48019,
       "created": "2026-12-15",
       "language": "Python"
     },
     {
       "name": "wrong-nebula/sculta",
-      "stars": 42839,
+      "stars": 42848,
       "created": "2026-12-03",
       "language": "Rust"
     },
     {
       "name": "anthropics/rattle",
-      "stars": 34656,
+      "stars": 34657,
       "created": "2026-12-18",
       "language": "Rust"
     },
     {
       "name": "anomalyco/blood",
-      "stars": 30351,
+      "stars": 30384,
       "created": "2026-12-12",
       "language": "C"
     },
     {
       "name": "the-shop/mitnc",
-      "stars": 26527,
+      "stars": 26531,
       "created": "2026-12-19",
       "language": ""
     },
     {
       "name": "tiann/iDroid",
-      "stars": 24503,
+      "stars": 24509,
       "created": "2026-12-09",
       "language": "C++"
     },
     {
       "name": "LewisOrton/tailremote",
-      "stars": 20712,
+      "stars": 20715,
       "created": "2026-12-02",
       "language": "C"
     },
     {
       "name": "jonathanmuller/NoModem",
-      "stars": 12496,
+      "stars": 12497,
       "created": "2026-12-17",
       "language": "C"
     },
     {
       "name": "HKUDS/Game-Anything",
-      "stars": 10149,
+      "stars": 10150,
       "created": "2026-12-06",
       "language": "JavaScript"
     },
     {
       "name": "saadkamal/opensky",
-      "stars": 10046,
+      "stars": 10050,
       "created": "2026-12-15",
       "language": "JavaScript"
     },
     {
       "name": "51bodila/all-uncensored-ai",
-      "stars": 9934,
+      "stars": 9935,
       "created": "2026-12-11",
       "language": "Python"
     },
     {
       "name": "azakhary/humanoit",
-      "stars": 9168,
+      "stars": 9170,
       "created": "2026-12-16",
       "language": "JavaScript"
     },
@@ -303,19 +303,19 @@
     },
     {
       "name": "ACE-Music/ACE-Music-V1-Flash",
-      "stars": 8843,
+      "stars": 8851,
       "created": "2026-12-11",
       "language": "JavaScript"
     },
     {
       "name": "future-agi/omega",
-      "stars": 8320,
+      "stars": 8322,
       "created": "2026-12-10",
       "language": "TypeScript"
     },
     {
       "name": "doorlessai/explainer-video",
-      "stars": 8123,
+      "stars": 8124,
       "created": "2026-12-06",
       "language": "HTML"
     },
@@ -327,19 +327,19 @@
     },
     {
       "name": "lymvista/DeskDive",
-      "stars": 7398,
+      "stars": 7400,
       "created": "2026-12-15",
       "language": "Rust"
     },
     {
       "name": "21ar/open-ui",
-      "stars": 6791,
+      "stars": 6794,
       "created": "2026-12-21",
       "language": "Python"
     },
     {
       "name": "Bndrwe/bob",
-      "stars": 5350,
+      "stars": 5351,
       "created": "2026-12-19",
       "language": "Python"
     },
@@ -357,19 +357,19 @@
     },
     {
       "name": "NVlabs/nanolize",
-      "stars": 4697,
+      "stars": 4699,
       "created": "2026-12-05",
       "language": "Python"
     },
     {
       "name": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
-      "stars": 4409,
+      "stars": 4411,
       "created": "2026-12-16",
       "language": "C++"
     },
     {
       "name": "openai/mcpfs",
-      "stars": 4321,
+      "stars": 4322,
       "created": "2026-12-02",
       "language": "Rust"
     },
@@ -399,13 +399,13 @@
     },
     {
       "name": "anshpay/simbox",
-      "stars": 3857,
+      "stars": 3858,
       "created": "2026-12-08",
       "language": "Python"
     },
     {
       "name": "stencil-hq/tern",
-      "stars": 3626,
+      "stars": 3627,
       "created": "2026-12-09",
       "language": "Rust"
     },
@@ -429,7 +429,7 @@
     },
     {
       "name": "PycKamil/skyfall",
-      "stars": 3424,
+      "stars": 3427,
       "created": "2026-12-20",
       "language": "Swift"
     },
@@ -441,13 +441,13 @@
     },
     {
       "name": "petergpt/cpp-3d-styles",
-      "stars": 3387,
+      "stars": 3389,
       "created": "2026-12-12",
       "language": "C++"
     },
     {
       "name": "Rover1218/PixelPerch",
-      "stars": 3183,
+      "stars": 3184,
       "created": "2026-12-07",
       "language": "Rust"
     },

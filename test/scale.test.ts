@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import zlib from 'node:zlib';
 import type { Taxonomy } from '../src/lib/types.ts';
-import { build, copyContent } from './build.ts';
+import { article, build, copyContent } from './build.ts';
 
 const DAYS = 1000;
 const TOPICS = 60;
@@ -30,7 +30,7 @@ const largeContent = () => {
     const items = Array.from({ length: ITEMS_PER_DAY }, (_, n) => {
       const topic = topics[n < 4 ? n : (day * 7 + n * 11) % TOPICS];
       const text = '設定を変えずに使える。以前の版との違いは、起動の順序と既定の値。';
-      return `### ${topic.name} の変更 ${day}-${n} | ${topic.id} | item-${n}\n\n${text}\n\n出典：[公式](https://example.com/${n})\n`;
+      return `### ${topic.name} の変更 ${day}-${n} | ${topic.id} | item-${n}\n\n${article(text)}\n\n出典：[公式](https://example.com/${n})\n`;
     });
     fs.writeFileSync(`${content}/posts/${id}.md`, items.join('\n'));
   }

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
-import { PATHS } from '../config.ts';
-import { blocks, inline, parse, plain } from './markdown.ts';
-import type { Count, Item, Numbers, RawItem, Reaction, Repos, Site, SiteInfo, Source, Tag, Taxonomy } from './types.ts';
+import { LIMIT, PATHS } from '../config.ts';
+import { blocks, HEADING, inline, parse, plain } from './markdown.ts';
+import type { Count, Format, Item, Numbers, RawItem, Reaction, Repos, Site, SiteInfo, Source, Tag, Taxonomy } from './types.ts';
 
 export const ACTION: Tag = { id: 'action', name: '要対応', color: '#c2413b', icon: 'check', main: true };
 export const VOICE: Tag = { id: 'voice', name: '発言', color: '#6b7280', main: true };
@@ -21,6 +21,24 @@ const countsOf = (url = '', { hatena = 0, hn = 0, thread, stars = 0, date = '' }
     { name: 'GitHub の星', short: '★', value: stars, url, date },
   ].filter((c) => c.value);
 
+const GLOSSARY = '用語';
+
+const formatErrors = (body: string[], formats: Format[]) => {
+  const names = body.filter((l) => l.startsWith(HEADING)).map((l) => l.slice(HEADING.length));
+  const format = formats.find((f) => Object.keys(f.sections)[0] === names[0]);
+  if (!format) return [`最初の見出しは「${formats.map((f) => Object.keys(f.sections)[0]).join('」「')}」のどれかに限る`];
+  const expected = Object.keys(format.sections);
+  const actual = names.at(-1) === GLOSSARY ? names.slice(0, -1) : names;
+  const filled = body.filter((l) => l.trim());
+  const empty = names.filter((name) => (filled[filled.indexOf(HEADING + name) + 1] ?? HEADING).startsWith(HEADING));
+  const length = body.filter((l) => !l.startsWith(HEADING)).join('').length;
+  return [
+    ...(actual.join() === expected.join() ? [] : [`「${format.name}」の見出しは「${expected.join('、')}」の順に限る（末尾の「${GLOSSARY}」は任意）`]),
+    ...empty.map((name) => `「${name}」に本文がない`),
+    ...(length < LIMIT.bodyCharacters ? [`本文が ${length} 文字しかない（${LIMIT.bodyCharacters} 文字以上）`] : []),
+  ];
+};
+
 const isDate = (s: string) => {
   const at = Date.parse(`${s}T00:00:00Z`);
   return /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(at) && new Date(at).toISOString().startsWith(s);
@@ -33,11 +51,14 @@ export const loadSite = (errors: string[]): Site => {
   const numbers = json<Numbers>('numbers.json');
   const notes = json<Record<string, string>>('notes.json');
   const { date: countedOn, repos } = json<Repos>('repos.json');
+  const formats = json<Format[]>('formats.json');
   const mains = categories.map(({ id, name, color, icon }): Tag => ({ id, name, color, icon, main: true }));
   const tags: Tag[] = [ACTION, VOICE, ...mains, ...topics];
   const byId = new Map(tags.map((t) => [t.id, t]));
   const parents = new Map(topics.map((t) => [t.id, t.cat]));
   checkTags(tags, parents, errors);
+
+  const faceOf = (ids: string[]) => byId.get(ids.find((id) => parents.has(id)) || ids[0]) || VOICE;
 
   const loadItem = (raw: RawItem, date: string): Item => {
     const bad = (message: string) => errors.push(`${date}.md「${raw.title}」：${message}`);
@@ -58,12 +79,12 @@ export const loadSite = (errors: string[]): Site => {
       title: raw.title,
       date,
       tags: own,
-      face: byId.get(raw.tags.find((id) => parents.has(id)) || raw.tags[0]) || VOICE,
+      face: faceOf(raw.tags),
       action: target ? { target, todo } : undefined,
       unverified: field('未確認：'),
       html: blocks(body),
       sources: inline(sourceText),
-      summary: plain(body.find((l) => l.trim() && !/^(```|\||- |\d+\. )/.test(l)) || ''),
+      summary: plain(body.find((l) => l.trim() && !/^(```|\||#|- |\d+\. )/.test(l)) || ''),
       counts: countsOf(links[0], numbers[links[0]]),
     };
     const urls = links.map((url) => new URL(url));
@@ -77,7 +98,7 @@ export const loadSite = (errors: string[]): Site => {
       [!own.some((t) => t.main && t !== ACTION && t !== VOICE), '大きなタグが付いていない'],
       [Boolean(target) && !todo, '対応の行は「対応：対象 | 作業」の形に限る'],
     ];
-    for (const [broken, message] of rules) if (broken) bad(message);
+    for (const message of [...rules.flatMap(([broken, text]) => (broken ? [text] : [])), ...formatErrors(body, formats)]) bad(message);
     return item;
   };
 

@@ -42,6 +42,8 @@ export type Count = { name: string; short: string; value: number; url: string; d
 
 export type Repos = { date: string; repos: Repo[] };
 
+export type Format = { name: string; sections: Record<string, string> };
+
 export type RawItem = { title: string; tags: string[]; slug: string; body: string[] };
 
 export type Tag = Pick<Topic, 'id' | 'name' | 'letter' | 'ink' | 'own'> & { color: string; icon?: string; main?: boolean };
