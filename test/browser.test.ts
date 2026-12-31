@@ -86,6 +86,19 @@ test('キーボードだけで、本文への移動と検索ができる', async
   await page.waitForURL('**/t/security/');
 });
 
+test('左右の矢印キーで、前後の記事へ移動する', async () => {
+  const { page } = await open({ viewport: { width: 1360, height: 850 } });
+  await page.goto('/');
+  const first = (await page.locator('article h3 a').first().getAttribute('href')) || '';
+  await page.goto(first);
+  const next = await page.locator('.steps [rel=next]').getAttribute('href');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForURL(`**${next}`);
+  assert.equal(await page.locator('.pane [aria-current]').getAttribute('href'), next);
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForURL(`**${first}`);
+});
+
 test('前回より後の日付に、新着の印を付ける', async () => {
   const { page } = await open();
   await page.goto('/');

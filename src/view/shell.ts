@@ -21,9 +21,9 @@ const sideTags = (site: Site) => {
   return { main, small: small.sort((a, b) => recent(b) - recent(a)) };
 };
 
-type Parts = { path: string; main: string; title: string; tool?: string };
+type Parts = { path: string; main: string; title: string; tool?: string; pane?: string };
 
-export const shell = (site: Site, { path, main, title, tool = `<h1>${esc(title)}</h1>` }: Parts) => {
+export const shell = (site: Site, { path, main, title, tool = `<h1>${esc(title)}</h1>`, pane = '' }: Parts) => {
   const { main: mains, small } = sideTags(site);
   const current = (to: string) => to === path && ' aria-current="page"';
   const link = (t: Tag) => `<a href="/t/${t.id}/"${current(`/t/${t.id}/`) || ''}>${icon(t)}${esc(t.name)}</a>`;
@@ -42,6 +42,7 @@ export const shell = (site: Site, { path, main, title, tool = `<h1>${esc(title)}
           ${small.map(link)}
         </nav>
       </aside>
+      ${pane}
       <main id="main" tabindex="-1">
         <header class="tool">${tool}</header>
         <div class="col">${main}</div>

@@ -32,7 +32,7 @@ export const document = (p: Page, info: SiteInfo, css: string, js: string, lates
     <script src="/${js}" defer></script>
     <script type="speculationrules">${PRERENDER}</script>
   </head>
-  <body class="${p.kind}" data-latest="${latest}"${p.color && ` style="--c:${p.color}"`}>${p.html}</body>
+  <body class="${p.kind}" data-latest="${latest}">${p.html}</body>
   </html>`;
 
 const allowInline = (code: string) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`;

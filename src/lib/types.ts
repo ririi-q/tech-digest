@@ -76,4 +76,4 @@ export type Site = {
   latest: string;
   repos: { date: string; list: NotedRepo[] };
 };
-export type Page = { url: string; title: string; kind: string; html: string; color?: string; description?: string };
+export type Page = { url: string; title: string; kind: string; html: string; description?: string };

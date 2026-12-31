@@ -62,6 +62,9 @@ const open = () => {
 };
 for (const button of document.querySelectorAll('.find')) button.addEventListener('click', open);
 addEventListener('keydown', (e) => {
+  const rel = { ArrowLeft: 'prev', ArrowRight: 'next' }[e.key];
+  const busy = dialog.open || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || (e.target as Element).closest('input, .tw, .code, .flow');
+  if (rel && !busy) document.querySelector<HTMLAnchorElement>(`.steps [rel=${rel}]`)?.click();
   if (e.key !== 'k' || !(e.metaKey || e.ctrlKey)) return;
   e.preventDefault();
   open();
@@ -111,4 +114,4 @@ if (!HTMLScriptElement.supports?.('speculationrules')) {
     document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: link.href }));
   });
 }
-document.querySelector('.side [aria-current]')?.scrollIntoView({ block: 'nearest' });
+for (const link of document.querySelectorAll('aside [aria-current], .pane [aria-current]')) link.scrollIntoView({ block: 'nearest' });

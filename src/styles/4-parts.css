@@ -1,5 +1,5 @@
 .ic {
-  --s: 38px;
+  --s: 36px;
   display: grid;
   flex: none;
   place-items: center;
@@ -27,10 +27,7 @@
   letter-spacing: -0.02em;
 }
 .lead .ic {
-  --s: 132px;
-  box-shadow:
-    inset 0 1.5px 1px rgb(255 255 255 / 0.45),
-    0 14px 30px -10px oklch(from var(--c) 0.4 c h / 0.55);
+  --s: 124px;
 }
 .col h2 {
   padding: 0 18px 8px;
@@ -51,7 +48,16 @@
 }
 .meta + section,
 section + section {
-  margin-top: 30px;
+  margin-top: 32px;
+}
+section > h2[data-day] {
+  position: sticky;
+  z-index: 2;
+  top: var(--tool);
+  align-self: start;
+  margin-bottom: 1px;
+  padding-block: 8px;
+  background: var(--window);
 }
 article,
 .repos li {
@@ -86,16 +92,20 @@ article h3 a::after {
   inset: 0;
 }
 article:hover {
-  background: var(--paper);
+  background: var(--hover);
 }
 article h3 a:visited {
   color: var(--ink2);
 }
 .sum {
   margin-top: 3px;
+  display: -webkit-box;
+  overflow: hidden;
   color: var(--ink2);
   font-size: var(--text-m);
   line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 article.lead {
   grid-template-columns: minmax(0, 1fr) auto;
@@ -104,7 +114,6 @@ article.lead {
   margin-bottom: 14px;
   padding: 28px 32px;
   border-radius: var(--radius-l);
-  background: linear-gradient(115deg, var(--group) 30%, oklch(from var(--c) 0.75 c h / 0.38));
 }
 .lead .ic {
   order: 1;
@@ -115,28 +124,30 @@ article.lead {
 }
 .lead :is(.sum, .todo) {
   margin-top: 10px;
+  -webkit-line-clamp: 4;
 }
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 9px;
+  gap: 0 14px;
+  align-items: center;
+  margin-top: 6px;
 }
 .tags a {
   position: relative;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  background: var(--fill);
+  padding: 2px 0;
   color: var(--ink2);
-  font-size: var(--text-xs);
-  font-weight: 500;
+  font-size: var(--text-s);
   line-height: 1.6;
 }
 .tags a:hover {
-  background: var(--select);
-  color: var(--on-select);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .tags .hot {
+  padding: 1px 9px;
+  border-radius: var(--radius-full);
   background: var(--hot-fill);
   color: var(--hot);
   font-weight: 700;
@@ -272,7 +283,7 @@ section.near {
   line-height: 1.55;
 }
 .pn a:hover {
-  background: var(--paper);
+  background: var(--hover);
 }
 .pn small {
   display: block;
@@ -301,7 +312,7 @@ section.near {
   font-weight: 600;
 }
 .all a:hover {
-  background: var(--paper);
+  background: var(--hover);
 }
 .all small {
   margin-left: auto;
@@ -325,18 +336,34 @@ section.near {
 .about h2 {
   margin-top: 32px;
 }
+@media (min-width: 1100px) {
+  main:has([value="list"]:checked) section,
+  .day section {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+  main:has([value="list"]:checked) h2,
+  .day h2 {
+    grid-row: 1 / span 99;
+    margin: 0;
+    padding: 14px 0 0;
+    background: none;
+  }
+  main:has([value="list"]:checked) article,
+  .day article {
+    grid-column: 2;
+  }
+  .new {
+    display: table;
+    margin: 4px 0 0;
+  }
+}
 @media (max-width: 560px) {
   article {
     padding: 14px;
   }
   .col h2 {
     padding-inline: 14px;
-  }
-  .sum {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
   article.lead {
     grid-template-columns: minmax(0, 1fr);
@@ -346,8 +373,5 @@ section.near {
   .lead .ic {
     --s: 56px;
     order: 0;
-  }
-  .lead .sum {
-    -webkit-line-clamp: 4;
   }
 }

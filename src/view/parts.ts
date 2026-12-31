@@ -8,7 +8,7 @@ export const REPOS: Tag = { id: 'repos', name: 'リポジトリ', icon: 'github'
 
 const mark = (t: Tag) => {
   if (t.icon) return `<svg viewBox="0 0 24 24"><use href="/i/${t.icon}.svg#i"/></svg>`;
-  const letter = t.letter || '“';
+  const letter = t.letter || t.name;
   return `<b${letter.length > 1 ? ' class="w"' : ''}>${esc(letter)}</b>`;
 };
 

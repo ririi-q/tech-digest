@@ -4,7 +4,7 @@ import { blocks, HEADING, inline, parse, plain } from './markdown.ts';
 import type { Count, Format, Item, Numbers, RawItem, Reaction, Repos, Site, SiteInfo, Source, Tag, Taxonomy } from './types.ts';
 
 export const ACTION: Tag = { id: 'action', name: '要対応', color: '#e0702a', icon: 'check', main: true };
-export const VOICE: Tag = { id: 'voice', name: '発言', color: '#6b7280', main: true };
+export const VOICE: Tag = { id: 'voice', name: '発言', color: '#6b7280', icon: 'quote', main: true };
 
 export const dayLabel = (date: string, latest = date) => {
   const [y, m, d] = date.split('-').map(Number);

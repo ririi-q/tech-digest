@@ -41,7 +41,7 @@ const listPages = (site: Site, items: Item[], tag?: Tag): Page[] => {
     const isHome = !tag && n === 1;
     const name = `${tag?.name || 'すべて'}${n > 1 ? ` ${n} ページ` : ''}`;
     const title = isHome ? `${info.name}｜${info.tagline}` : name;
-    const tool = html`<h1>${isHome && `<span class="hide">${info.name}：${info.tagline}。</span>`}${esc(name)}</h1><small>${items.length} 件</small>${views}`;
+    const tool = html`${tag && icon(tag)}<h1>${isHome && `<span class="hide">${info.name}：${info.tagline}。</span>`}${esc(name)}</h1><small>${items.length} 件</small>${views}`;
     const main = html`
       ${days(site, items.slice(at * LIMIT.pageItems, n * LIMIT.pageItems), { lead: isHome })}
       ${
@@ -55,7 +55,6 @@ const listPages = (site: Site, items: Item[], tag?: Tag): Page[] => {
       url: urlOf(n),
       title,
       kind: isHome ? 'home' : 'list',
-      color: tag?.color,
       description: tag ? `${tag.name}の記事 ${items.length} 件` : info.description,
       html: shell(site, { path: urlOf(1), main, title, tool }),
     };
@@ -82,18 +81,33 @@ const related = (site: Site, item: Item) => {
   return [...near].sort((a, b) => shared(b) - shared(a) || (a.date < b.date ? 1 : -1)).slice(0, LIMIT.related);
 };
 
+const pane = (site: Site, item: Item) => {
+  const from = site.items.findIndex((i) => i.date === item.date);
+  const sameDay = site.items.filter((i) => i.date === item.date).length;
+  const list = site.items.slice(from, from + Math.max(sameDay, LIMIT.pane));
+  return html`
+    <nav class="pane" aria-label="近い日付の記事">
+      ${[...Map.groupBy(list, (i) => i.date)].map(
+        ([date, items]) => html`
+          <h2>${dayLabel(date, site.latest)}</h2>
+          ${items.map((i) => `<a href="${i.url}"${i === item ? ' aria-current="page"' : ''}>${inline(i.title)}<small>${esc(i.face.name)}</small></a>`)}`,
+      )}
+    </nav>`;
+};
+
 const itemPage = (site: Site, item: Item, newer?: Item, older?: Item): Page => {
   const title = plain(item.title);
-  const step = (to: Item | undefined, rel: string, name: string, d: string) => {
+  const step = (to: Item | undefined, rel: string, name: string, key: string, d: string) => {
     const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-    return to ? `<a rel="${rel}" href="${to.url}" aria-label="${name}">${arrow}</a>` : `<span>${arrow}</span>`;
+    return to ? `<a rel="${rel}" href="${to.url}" aria-label="${name}" title="${name}（${key}）">${arrow}</a>` : `<span>${arrow}</span>`;
   };
   const tool = html`
     <nav class="steps" aria-label="前後の記事">
-      ${step(newer, 'prev', '前の記事', 'M14.500 5.500 8 12l6.500 6.500')}
-      ${step(older, 'next', '次の記事', 'M9.500 5.500 16 12l-6.500 6.500')}
+      ${step(newer, 'prev', '前の記事', '←', 'M14.500 5.500 8 12l6.500 6.500')}
+      ${step(older, 'next', '次の記事', '→', 'M9.500 5.500 16 12l-6.500 6.500')}
     </nav>
-    <a href="/${item.date}/"><b>${dayLabel(item.date, '')}</b></a>`;
+    <a href="/${item.date}/"><b>${dayLabel(item.date, '')}</b></a>
+    <span class="now" aria-hidden="true">${inline(item.title)}</span>`;
   const near = related(site, item);
   const main = html`
     ${tagLinks(item)}
@@ -118,9 +132,8 @@ const itemPage = (site: Site, item: Item, newer?: Item, older?: Item): Page => {
     url: item.url,
     title,
     kind: 'item',
-    color: item.face.color,
     description: item.summary,
-    html: shell(site, { path: '', main, title, tool }),
+    html: shell(site, { path: '', main, title, tool, pane: pane(site, item) }),
   };
 };
 
