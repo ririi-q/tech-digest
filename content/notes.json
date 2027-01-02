@@ -55,5 +55,21 @@
   "sai2fast/zword": "実行ファイルを AI エージェントが解析するためのエンジン",
   "lymvista/DeskDive": "PC を操作する AI エージェント。Rust 製で 25MB 以下",
   "21ar/open-ui": "500 以上のアプリの操作と動きを集めた、デザインの資料集",
-  "anomalyco/bleed": "レイアウト、写真の編集、シェーダー、コードを1つの画面で扱うデザインツール。AI エージェントとの共同編集に対応し、ブラウザーで動く"
+  "anomalyco/bleed": "レイアウト、写真の編集、シェーダー、コードを1つの画面で扱うデザインツール。AI エージェントとの共同編集に対応し、ブラウザーで動く",
+  "yasirnoori/unslop-dashboard": "AI で作ったダッシュボードの見た目を整える Claude のスキル",
+  "34306/jinsb": "iOS 27.0〜27.2.1 のホーム画面やアプリに、見た目と機能の拡張を組み込むツール",
+  "Accio-org/SkyCUA": "画面を見て PC をリアルタイムに操作する AI エージェント",
+  "iagoesteevezz/toysRust": "PowerToys の代わりになる、Windows 用の小さな道具集。42 の機能を 1 つのプロセスで提供。Rust 製",
+  "farrashaykar/not-just-x": "AI らしい文章の癖を検出し、事実と文体を保って書き直すスキル。日本語は試験的に対応",
+  "Dafenxz0/blooddesk": "遠隔操作ソフトを新言語 Blood で再実装したもの。1.2MB の実行ファイル 1 つで動き、ブラウザーからも閲覧できる",
+  "achimala/superdream": "昔のゲームを 3D の画面で遊べる iOS 用エミュレーター",
+  "Zefan-Cai/LastKV": "生成 AI の KV キャッシュを 1 層で共有し、メモリーを節約する学習・推論用ライブラリー",
+  "koalabrezo/ValEngine": "VALORANT の操作感で照準を練習できる、ファン制作の Windows 用ソフト",
+  "toyxyz/Anime-Character-AI-Guide": "AI エージェントがアニメ調の 3D キャラクターを制作するための手引きと、顔の調整ツール",
+  "thumanggors/cancut": "Windows と Android で動く、透かしの入らない動画編集ソフト。Rust 製",
+  "s-kris/transfuse": "2.36MB の API クライアント。Postman と Bruno のデータを読み込め、アカウントは不要。Blood 製",
+  "kevinzhow/mili-tts": "中国語の文章を音声に変換する小型のモデル。Rust で動作",
+  "kolbicz/Cyanide-terminus": "iOS 27.0〜27.2.1 の画面や機能を、脱獄せずに変更するツール",
+  "every-app/openhawk": "PostHog の代わりになる、自分の Cloudflare で動かすアクセス解析ツール",
+  "luisMDev/game-mechanics-skill": "ゲームを面白くする 20 の仕組みをまとめた Claude Code のスキル"
 }

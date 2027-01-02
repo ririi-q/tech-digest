@@ -1,7 +1,7 @@
 {
   "https://x.com/bcherny/status/2135821781680509089": {
     "hatena": 16,
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/": {
     "hn": 334,
@@ -11,41 +11,41 @@
   "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/": {
     "hn": 196,
     "thread": "51037898",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://www.digital.go.jp/press/20261225_01": {
     "hatena": 151,
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://freenet.org/about/news/freenet-1-0": {
     "hn": 1428,
     "thread": "51052051",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://ytimesy.com/blog/bash-only": {
     "hn": 116,
     "thread": "51055600",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/": {
     "hn": 139,
     "thread": "51049178",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://blog.lai.so/pstack/": {
-    "hatena": 186,
-    "date": "2027-01-01"
+    "hatena": 187,
+    "date": "2027-01-02"
   },
   "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini": {
     "hn": 183,
     "thread": "51074534",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://epoch.ai/data-insights/laptop-open-models-eci-gap": {
     "hatena": 12,
     "hn": 1208,
     "thread": "51062875",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://lava.security/blog/ansible-galaxy-compromise": {
     "hn": 658,
@@ -55,46 +55,72 @@
   "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/": {
     "hn": 168,
     "thread": "51091536",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude": {
-    "hatena": 42,
-    "hn": 1131,
+    "hatena": 44,
+    "hn": 1132,
     "thread": "51097445",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://wakefield.co/research/glibc-local-privilege-escalation": {
-    "hn": 1431,
+    "hn": 1434,
     "thread": "51109070",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "hatena": 23
   },
   "https://www.openwall.com/lists/oss-security/2026/12/29/9": {
-    "hn": 278,
+    "hn": 279,
     "thread": "51109304",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/": {
     "hatena": 39,
     "hn": 1780,
     "thread": "51104011",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://csrc.nist.gov/projects/crypto-transitions": {
-    "hn": 698,
+    "hn": 702,
     "thread": "51125724",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://ladybird.org/posts/windows-alpha": {
-    "hn": 1266,
+    "hn": 1277,
     "thread": "51120999",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "https://github.com/anomalyco/blood": {
     "hatena": 13,
-    "hn": 657,
+    "hn": 659,
     "thread": "51013015",
-    "stars": 33348,
-    "date": "2027-01-01"
+    "stars": 36431,
+    "date": "2027-01-02"
+  },
+  "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh": {
+    "hn": 206,
+    "thread": "51092557",
+    "date": "2027-01-02"
+  },
+  "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider": {
+    "hatena": 18,
+    "hn": 104,
+    "thread": "51141937",
+    "date": "2027-01-02"
+  },
+  "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass": {
+    "hn": 1489,
+    "thread": "51133672",
+    "date": "2027-01-02"
+  },
+  "https://spacexsi.com/news/grok-5": {
+    "hn": 1212,
+    "thread": "51138528",
+    "date": "2027-01-02"
+  },
+  "https://river.ai/river-1-base": {
+    "hn": 1100,
+    "thread": "51136885",
+    "date": "2027-01-02"
   }
 }
